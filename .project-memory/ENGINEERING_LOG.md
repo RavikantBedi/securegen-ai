@@ -10,3 +10,5 @@
 ## Public source checkpoint
 
 The user authorized publishing SecureGen AI. Commit 961c690 on main was verified against the public GitHub repository. The tree contained 211 files, including 28 PNG screenshots. The remote README matched the staged file. The initial hosted Gitleaks step passed. See [GitHub Actions verification](https://github.com/RavikantBedi/securegen-ai/actions/runs/52567214003) for the remaining checks. No application deployment or assignment submission was authorized.
+
+2026-12-29 · [Security retest](../docs/security/recheck.md) after Actions run 52567410500. Three lock audits, isolated backend, extended browser and three media renders passed locally. The loopback demo remains on the earlier images. Check main Actions for hosted results.

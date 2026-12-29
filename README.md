@@ -4,6 +4,8 @@ A local advertising studio for the EDXSO DevSecOps and Product Security assessme
 
 **Verified locally · Production deployment on hold**
 
+[![Main branch checks](https://github.com/RavikantBedi/securegen-ai/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/RavikantBedi/securegen-ai/actions/workflows/verify.yml?query=branch%3Amain) · [Dependency and image remediation](docs/security/recheck.md)
+
 [Quick start](#start-on-a-clean-machine) · [Screenshots](#screenshot-gallery) · [Architecture](#how-it-works) · [Evidence](docs/evidence/README.md) · [Requirements](.project-memory/REQUIREMENTS_MATRIX.md) · [Submission](submission/README.md) · [AI disclosure](.project-memory/AI_USAGE.md)
 
 ![Signed-in studio](docs/evidence/browser/dashboard.png)

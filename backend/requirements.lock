@@ -18,7 +18,10 @@ certifi==2026.11.20
     #   httpcore
     #   httpx
 cffi==2.1.1
-    # via argon2-cffi-bindings
+    # via
+    #   argon2-cffi-bindings
+    #   pyvips
+    #   pyvips-binary
 click==8.5.1
     # via uvicorn
 colorama==0.4.6 ; sys_platform == 'win32'
@@ -50,8 +53,6 @@ opentelemetry-api==1.46.2
     # via fastapi
 packaging==26.4
     # via pytest
-pillow==13.0.0
-    # via -r backend/ai_requirements.in
 pluggy==1.7.0
     # via pytest
 prometheus-client==0.27.0
@@ -76,6 +77,10 @@ pygments==2.21.1
     # via pytest
 pytest==9.2.0
     # via -r backend/requirements.in
+pyvips==3.2.0
+    # via -r backend/ai_requirements.in
+pyvips-binary==8.18.8
+    # via -r backend/ai_requirements.in
 redis==8.2.1
     # via -r backend/requirements.in
 ruff==0.17.8

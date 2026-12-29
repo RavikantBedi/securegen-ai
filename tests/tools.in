@@ -1,8 +1,8 @@
 -r ../scripts/probe.in
 httpx
-pillow
+pyvips==3.2.0
+pyvips-binary
 pytest
 ruff
 mypy
-reportlab
 pymupdf

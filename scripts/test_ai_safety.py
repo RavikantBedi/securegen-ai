@@ -1,12 +1,11 @@
 """Defensive checks against synthetic inputs only. No model requests."""
 
-import io
 import os
 import unittest
 from unittest.mock import patch
 
 import httpx
-from PIL import Image
+import pyvips as vips
 from prometheus_client import generate_latest
 
 from backend.ai import (
@@ -31,18 +30,21 @@ class Controls(unittest.TestCase):
             "Notebook",
         ]:
             image = normalize_image(fixture(product))
-            with Image.open(io.BytesIO(image)) as cleaned:
-                self.assertEqual(cleaned.format, "JPEG")
-                self.assertFalse(cleaned.getexif())
+            cleaned = vips.Image.jpegload_buffer(image)
+            self.assertTrue(image.startswith(b"\xff\xd8"))
+            self.assertEqual(cleaned.get_typeof("exif-data"), 0)
+            self.assertEqual(cleaned.width, 480)
+            self.assertTrue(normalize_image(image).startswith(b"\xff\xd8"))
 
     def test_upload_limits(self):
-        oversized = io.BytesIO()
-        Image.new("RGB", (4200, 64)).save(oversized, "PNG")
+        oversized = vips.Image.black(4200, 64).pngsave_buffer()
         for image in [
             b"document",
             b"",
             b"x" * 4_194_305,
-            oversized.getvalue(),
+            oversized,
+            b"<svg/>",
+            fixture()[:-16],
             fixture()[:100],
         ]:
             with self.assertRaises(ValueError):

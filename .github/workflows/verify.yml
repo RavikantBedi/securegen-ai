@@ -28,6 +28,7 @@ jobs:
           python -m scripts.test_ai_redirects
       - run: |
           docker compose --profile ai build
+          docker run --rm securegen-media:dev python -m scripts.test_video_rendering
           python -m backend.verify
           docker compose up -d --wait
           docker compose exec -T prometheus promtool check config /etc/prometheus/prometheus.yml

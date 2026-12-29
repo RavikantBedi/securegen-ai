@@ -1,7 +1,6 @@
 """Private LM Studio adapter. No tools, external inference or remote assets."""
 
 import base64
-import io
 import json
 import os
 import subprocess
@@ -9,11 +8,12 @@ import tempfile
 import threading
 import time
 from functools import lru_cache
+from html import escape
 from pathlib import Path
 from typing import Annotated, Literal, Protocol
 
 import httpx
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+import pyvips as vips
 from prometheus_client import (
     CollectorRegistry,
     Counter,
@@ -130,24 +130,35 @@ def normalize_image(raw: bytes) -> bytes:
     if not 0 < len(raw) <= 4 * 1024**2:
         raise ValueError("Upload a JPEG or PNG up to 4 MiB")
     try:
-        with Image.open(io.BytesIO(raw), formats=("JPEG", "PNG")) as src:
-            if (
-                max(src.size) > 4096
-                or min(src.size) < 32
-                or src.width * src.height > 12_000_000
-                or getattr(src, "is_animated", False)
-            ):
+        # Choose a decoder directly. Never let uploaded bytes select SVG or PDF.
+        if raw.startswith(b"\xff\xd8") and raw.endswith(b"\xff\xd9"):
+            src = vips.Image.jpegload_buffer(raw, fail_on="warning")
+        elif raw.startswith(b"\x89PNG\r\n\x1a\n") and raw.endswith(
+            b"IEND\xaeB\x60\x82"
+        ):
+            pos = 8
+            while pos + 12 <= len(raw):
+                length = int.from_bytes(raw[pos : pos + 4], "big")
+                if raw[pos + 4 : pos + 8] == b"acTL":
+                    raise ValueError
+                pos += length + 12
+            if pos != len(raw):
                 raise ValueError
-            src.verify()
-        with Image.open(io.BytesIO(raw), formats=("JPEG", "PNG")) as src:
-            im = ImageOps.exif_transpose(src).convert("RGBA")
-            im.thumbnail((960, 960))
-            out = io.BytesIO()
-            flat = Image.new("RGB", im.size, "white")
-            flat.paste(im, mask=im.getchannel("A"))
-            flat.save(out, "JPEG", quality=90)
-            return out.getvalue()
-    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
+            src = vips.Image.pngload_buffer(raw, fail_on="warning")
+        else:
+            raise ValueError
+        if (
+            min(src.width, src.height) < 32
+            or max(src.width, src.height) > 4096
+            or src.width * src.height > 12_000_000
+        ):
+            raise ValueError
+        image = src.autorot().colourspace("srgb")
+        if image.hasalpha():
+            image = image.flatten(background=[255, 255, 255])
+        result = image.thumbnail_image(960, height=960, size="down")
+        return result.jpegsave_buffer(Q=90, strip=True)
+    except (vips.Error, ValueError) as exc:
         raise ValueError("Invalid or oversized JPEG or PNG") from exc
 
 
@@ -329,42 +340,37 @@ def frame(scene, index, image, size):
     bg, fg = [("#11251f", "#bcfeba"), ("#fdeabc", "#152d25"), ("#17264e", "#fee1d9")][
         index
     ]
-    card = Image.new("RGB", size, bg)
-    draw = ImageDraw.Draw(card)
-    side = int(min(h * 0.53, w * 0.84))
-    photo = ImageOps.contain(image, (side, side))
-    top = int(h * 0.10)
-    draw.rounded_rectangle(
-        ((w - side) // 2, top, (w + side) // 2, top + side), radius=20, fill="#ffffff"
+
+    def rgb(value):
+        return list(bytes.fromhex(value[1:]))
+
+    card = (
+        vips.Image.black(w, h, bands=3)
+        .new_from_image(rgb(bg))
+        .copy(interpretation="srgb")
     )
-    card.paste(photo, ((w - photo.width) // 2, top + (side - photo.height) // 2))
-    font_file = (
-        "NotoSansDevanagari-Bold.ttf"
+    side = int(min(h * 0.53, w * 0.84))
+    top = int(h * 0.10)
+    photo = image.thumbnail_image(side, height=side)
+    card = card.insert(photo, (w - photo.width) // 2, top + (side - photo.height) // 2)
+    family = (
+        "Noto Sans Devanagari"
         if any(0x900 <= ord(c) <= 0x97F for c in scene.headline)
-        else "DejaVuSans-Bold.ttf"
+        else "DejaVu Sans"
     )
     for pt in range(58, 15, -2):
-        font = ImageFont.truetype(font_file, pt)
-        lines = [""]
-        for word in scene.headline.split():
-            candidate = (lines[-1] + " " + word).strip()
-            if draw.textlength(candidate, font=font) > w * 0.86:
-                lines.append(word)
-            else:
-                lines[-1] = candidate
-        caption = "\n".join(lines)
-        x, y, right, bottom = draw.multiline_textbbox(
-            (0, 0), caption, font=font, align="center"
+        mask = vips.Image.text(
+            escape(scene.headline),
+            font=f"{family} Bold {pt}",
+            width=int(w * 0.86),
+            align="centre",
+            wrap="word-char",
         )
-        if right - x <= w * 0.88 and bottom - y <= h * 0.22:
-            draw.multiline_text(
-                ((w - right - x) / 2, (h + top + side - bottom - y) / 2),
-                caption,
-                fill=fg,
-                font=font,
-                align="center",
-            )
-            return card
+        if mask.width <= w * 0.88 and mask.height <= h * 0.22:
+            left = (w - mask.width) // 2
+            y = (h + top + side - mask.height) // 2
+            field = mask.embed(left, y, w, h)
+            return field.ifthenelse(rgb(fg), card, blend=True).cast("uchar")
     raise ValueError("Use a shorter headline")
 
 
@@ -407,15 +413,13 @@ def inspect_video(path: Path, expected_size, seconds):
 def render(draft: dict, image: bytes, aspect: str) -> bytes:
     board = Draft.model_validate(draft).storyboard
     size = SIZES[aspect]
-    with (
-        tempfile.TemporaryDirectory() as folder,
-        Image.open(io.BytesIO(image), formats=("JPEG",)) as photo,
-    ):
+    photo = vips.Image.jpegload_buffer(image, fail_on="warning")
+    with tempfile.TemporaryDirectory() as folder:
         args = ["ffmpeg", "-v", "error", "-nostdin"]
         filters = []
         for i, scene in enumerate(board.scenes):
             name = f"{i}.png"
-            frame(scene, i, photo, size).save(Path(folder) / name)
+            frame(scene, i, photo, size).pngsave(str(Path(folder) / name), strip=True)
             length = scene.duration_seconds
             args += ["-loop", "1", "-framerate", "24", "-t", str(length), "-i", name]
             effect = (
