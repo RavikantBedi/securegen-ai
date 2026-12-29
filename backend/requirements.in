@@ -4,7 +4,7 @@ psycopg[binary,pool]>=3.2
 argon2-cffi>=23
 redis>=5
 prometheus-client>=0.21
-email-validator>=2
+email-validator>=2.4.0
 httpx
 pytest
 ruff
