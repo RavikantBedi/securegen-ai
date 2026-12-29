@@ -143,6 +143,10 @@ def test_lease_recovery_and_fencing(transaction):
     c.execute("update jobs set lease=now()-interval '1 second' where id=%s", (jid,))
     recover(c)
     assert value(c, "select status from jobs where id=%s", jid) == "retrying"
+    assert claim(c, jid, "simulation") is None
+    publish(c, job_id=jid)
+    assert value(c, "select published_at is null from jobs where id=%s", jid)
+    c.execute("update jobs set lease=now()-interval '1 second' where id=%s", (jid,))
     current = claim(c, jid, "simulation")
     assert settle(c, stale, True) is None
     check(c, uid, (9, 1, 0))
@@ -170,7 +174,17 @@ def test_isolation_and_idempotency():
     assert send(a, key, title="different").status_code == 409
     path = responses[0].json()["status_url"]
     assert a.get(path).status_code == 200
-    assert b.get(path).status_code == b.get(path + "/video").status_code == 404
+    miss = b.get(path)
+    assert miss.status_code == b.get(path + "/video").status_code == 404
+    with pool.connection() as c:
+        assert (
+            value(
+                c,
+                "select event from security where request_id=%s",
+                miss.headers["x-request-id"],
+            )
+            == "denied"
+        )
     assert (
         b.post(
             path + "/retry", json={}, headers={"Idempotency-Key": str(uuid4())}

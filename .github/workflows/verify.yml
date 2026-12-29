@@ -34,6 +34,8 @@ jobs:
           docker compose exec -T prometheus promtool check config /etc/prometheus/prometheus.yml
           EXTENDED=1 python tests/browser.py
           python tests/controls.py
+          docker compose logs edge | grep '"event":"edge_limit"'
+          python tests/proxy.py
       - name: Scan built images
         run: bash scripts/scan.sh dev app edge probe media
       - name: Dependency gate

@@ -104,7 +104,7 @@ def publish(c, *, job_id=None, prefix="queue:"):
     """Replay missing deliveries, optionally restricted to one job."""
     for row in c.execute(
         """update jobs set published_at=now() where id in (
- select id from jobs where status in ('queued','retrying') and (published_at is null or published_at<now()-interval '60 seconds')
+ select id from jobs where status in ('queued','retrying') and (lease is null or lease<=now()) and (published_at is null or published_at<now()-interval '60 seconds')
  and (%s::uuid is null or id=%s)
  order by created_at limit 50 for update skip locked) returning id,mode""",
         (job_id, job_id),

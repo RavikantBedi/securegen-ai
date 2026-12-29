@@ -18,7 +18,7 @@ def claim(c, jid, mode):
         c,
         """update jobs set status='processing',stage='validating_input',tries=tries+1,
  attempts=attempts+1, started_at=coalesce(started_at,now()), lease=now()+interval '90 seconds'
- where id=%s and mode=%s and status in ('queued','retrying') returning id,title,description,owner,request_id,mode,attempts,tries,settings,image,script,approved""",
+ where id=%s and mode=%s and status in ('queued','retrying') and (lease is null or lease<=now()) returning id,title,description,owner,request_id,mode,attempts,tries,settings,image,script,approved""",
         jid,
         mode,
     )
@@ -54,9 +54,10 @@ def settle(c, job, success=False, expired=False, video=None):
         )
     )
     c.execute(
-        """update jobs set status=%s,stage=%s,error=%s,result=%s,video=%s,lease=null,published_at=null,
+        """update jobs set status=%s,stage=%s,error=%s,result=%s,video=%s,
+ lease=case when %s then null else now()+interval '5 seconds' end,published_at=null,
  finished_at=case when %s then now() end where id=%s""",
-        (status, status, error, result, video, terminal, job["id"]),
+        (status, status, error, result, video, terminal, terminal, job["id"]),
     )
     return status
 

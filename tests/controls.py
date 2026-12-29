@@ -1,6 +1,7 @@
 """Small, bounded access policy checks. Only the local synthetic deployment."""
 
 import json
+import os
 import secrets
 import time
 import uuid
@@ -9,7 +10,9 @@ from datetime import UTC, datetime
 
 import httpx
 
-client = httpx.Client(base_url="http://127.0.0.1:8080", trust_env=False, timeout=5)
+base = os.getenv("BASE_URL", "http://127.0.0.1:8080")
+assert base in ("http://127.0.0.1:8080", "http://127.0.0.1:18081")
+client = httpx.Client(base_url=base, trust_env=False, timeout=5)
 user = {
     "email": uuid.uuid4().hex + "@example.test",
     "password": secrets.token_urlsafe(),

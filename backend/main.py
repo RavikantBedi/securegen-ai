@@ -92,6 +92,10 @@ async def observe(request: Request, call_next):
         else:
             response = await call_next(request)
         event = {401: "auth", 403: "denied", 429: "limited"}.get(response.status_code)
+        if response.status_code == 404 and getattr(
+            request.state, "ownership_miss", False
+        ):
+            event = "denied"
         if event:
             await run_in_threadpool(record, event, request.state.rid)
     except Exception as e:  # noqa: BLE001 - isolate task failures and redact driver errors
@@ -392,12 +396,22 @@ def generate(
 fields = "id,title,description,mode,status,stage,created_at,started_at,finished_at,attempts,error,result,settings"
 
 
+class OwnershipMiss(Exception):
+    pass
+
+
+@app.exception_handler(OwnershipMiss)
+async def ownership_miss(request: Request, exc: OwnershipMiss):
+    request.state.ownership_miss = True
+    return JSONResponse({"detail": "Job unavailable."}, 404)
+
+
 def owned(c, user, jid, columns=fields):
     row = one(
         c, "select " + columns + " from jobs where id=%s and owner=%s", jid, user["id"]
     )
     if not row:
-        raise HTTPException(404, "Job unavailable.")
+        raise OwnershipMiss
     return row
 
 
