@@ -19,7 +19,7 @@ Run tests/browser.py with EXTENDED=1. [Journey and timestamps](browser/journey.j
 
 ## Security and incident · B5–B7
 
-[Postmortem](../incident-response/postmortem.pdf) · [findings](../security/README.md) · [DB privileges before](privileges-before.png) and [after](privileges-after.png) · [headline before](ai-headline-before.png) and [after](ai-headline-after.png) · [bounded control retest](final-controls.json) · [secret scan](secrets.txt). Security screenshots capture the saved raw checks. No cloud CI run was available.
+[Postmortem](../incident-response/postmortem.pdf) · [findings](../security/README.md) · [DB privileges before](privileges-before.png) and [after](privileges-after.png) · [headline before](ai-headline-before.png) and [after](ai-headline-after.png) · [bounded control retest](final-controls.json) · [secret scan](secrets.txt). Security screenshots capture the saved raw checks. [GitHub Actions verification](https://github.com/RavikantBedi/securegen-ai/actions/runs/52567214003) started on the first public push. The hosted secret scan passed. Check the run for the other gates.
 
 ## AI and current build scope
 

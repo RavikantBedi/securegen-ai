@@ -22,7 +22,7 @@ The application runs locally. Review the [open security findings](docs/review.md
 
 ## Start on a clean machine
 
-Use Docker Desktop in Linux container mode or Docker Engine with Compose v2, Python 3.12 and network access for initial image and dependency downloads. From the repository root in PowerShell 7 or a POSIX shell run the following.
+Use Docker Desktop in Linux container mode or Docker Engine with Compose v2, Python 3.12 and network access for initial image and dependency downloads. Run these commands in PowerShell 7 or a POSIX shell. If you already cloned the repository, start with the setup script from its root.
 
 ```sh
 git clone https://github.com/RavikantBedi/securegen-ai.git
