@@ -1,11 +1,11 @@
-FROM python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 AS gbm
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS gbm
 # Build only GBM without Gallium, WebGPU, LLVM or XML parsers.
 RUN echo "deb-src http://deb.debian.org/debian trixie-backports main" >/etc/apt/sources.list.d/backports.list && \
     apt-get update && apt-get install -y --no-install-recommends build-essential meson pkg-config python3-mako python3-yaml python3-packaging libdrm-dev libexpat1-dev bison flex && \
     cd /tmp && apt-get source mesa && cd mesa-*/ && \
     PATH=/usr/bin:/bin meson setup build -Dplatforms=[] -Dgallium-drivers=[] -Dvulkan-drivers=[] -Dglx=disabled -Degl=disabled -Dgbm=enabled -Dllvm=disabled -Dopengl=false -Dgles1=disabled -Dgles2=disabled && \
     PATH=/usr/bin:/bin ninja -C build -j3 src/gbm/libgbm.so.1.0.0 && cp build/src/gbm/libgbm.so.1.0.0 /libgbm.so.1
-FROM python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a
 WORKDIR /app
 COPY scripts/probe.lock .
 ENV PLAYWRIGHT_BROWSERS_PATH=/opt/playwright PYTHONUNBUFFERED=1
