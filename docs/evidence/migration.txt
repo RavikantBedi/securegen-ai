@@ -1,0 +1,26 @@
+ version |            applied            
+---------+-------------------------------
+       1 | 2026-12-29 04:43:22.452552+00
+       2 | 2026-12-29 04:55:07.10754+00
+(2 rows)
+
+    mode    |   status   | count 
+------------+------------+-------
+ ai         | processing |     1
+ simulation | failed     |     1
+ simulation | succeeded  |   114
+ ai         | succeeded  |     1
+ ai         | failed     |     1
+ simulation | processing |     2
+(6 rows)
+
+ invalid_balances 
+------------------
+                0
+(1 row)
+
+              now              | email_update | ledger_insert 
+-------------------------------+--------------+---------------
+ 2026-12-29 04:56:33.579185+00 | f            | f
+(1 row)
+

@@ -1,0 +1,67 @@
+name: verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  assessment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.28.0 git --redact /repo
+      - run: |
+          python -m pip install -r tests/tools.lock -r backend/requirements.lock
+          python -m playwright install --with-deps chromium
+          python scripts/setup.py
+          python scripts/preflight.py
+          ruff format --check backend scripts tests
+          ruff check backend scripts tests
+          mypy --ignore-missing-imports scripts/setup.py scripts/preflight.py scripts/deploy.py
+          node --check frontend/app.js
+          python -m scripts.test_ai_safety
+          python -m scripts.test_ai_redirects
+      - run: |
+          docker compose --profile ai build
+          python -m backend.verify
+          docker compose up -d --wait
+          docker compose exec -T prometheus promtool check config /etc/prometheus/prometheus.yml
+          EXTENDED=1 python tests/browser.py
+          python tests/controls.py
+      - name: Scan built images
+        run: bash scripts/scan.sh dev app edge probe media
+      - name: Dependency gate
+        if: always()
+        run: |
+          status=0
+          for lock in backend/requirements.lock tests/tools.lock scripts/probe.lock; do
+            pipx run --spec pip-audit==2.9.0 pip-audit -r "$lock" --no-deps --disable-pip || status=1
+          done
+          exit "$status"
+      - if: always()
+        run: docker compose down || true
+  release:
+    needs: assessment
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    environment: assessment
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with: {python-version: '3.12'}
+      - run: |
+          pip install -r tests/tools.lock
+          python -m playwright install --with-deps chromium
+          python scripts/setup.py
+          export VERSION="$GITHUB_SHA"
+          python scripts/preflight.py
+          docker compose build
+          bash scripts/scan.sh "$VERSION" app edge probe
+          docker compose up -d --no-build --wait
+          python tests/browser.py

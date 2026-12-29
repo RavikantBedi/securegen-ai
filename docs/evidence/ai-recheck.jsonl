@@ -1,0 +1,29 @@
+{"product": "Headphones", "at": "2026-12-29T11:48:11.474789+00:00", "elapsed": 0.062, "status": "accepted", "job": "d4a6ded9-2e59-4631-a4ee-f401bce42c06"}
+{"product": "Headphones", "at": "2026-12-29T11:48:11.482349+00:00", "elapsed": 0.069, "stage": "queued", "attempt": 0}
+{"product": "Headphones", "at": "2026-12-29T11:48:13.493300+00:00", "elapsed": 2.08, "stage": "ANALYZING_PRODUCT", "attempt": 1}
+{"product": "Headphones", "at": "2026-12-29T11:48:59.869658+00:00", "elapsed": 48.468, "stage": "GENERATING_SCRIPT", "attempt": 1}
+{"product": "Headphones", "at": "2026-12-29T11:49:35.074757+00:00", "elapsed": 83.669, "stage": "GENERATING_STORYBOARD", "attempt": 1}
+{"product": "Headphones", "at": "2026-12-29T11:50:59.746610+00:00", "elapsed": 168.342, "stage": "review", "attempt": 1}
+{"product": "Headphones", "at": "2026-12-29T11:50:59.791785+00:00", "elapsed": 168.387, "validated": true, "scenes": 3}
+{"product": "Headphones", "at": "2026-12-29T11:51:01.888446+00:00", "elapsed": 170.484, "stage": "queued", "attempt": 1}
+{"product": "Headphones", "at": "2026-12-29T11:52:54.827025+00:00", "elapsed": 283.432, "stage": "simulating_generation", "attempt": 2}
+{"product": "Headphones", "at": "2026-12-29T11:53:24.968683+00:00", "elapsed": 313.576, "stage": "rendering_video", "attempt": 2}
+{"product": "Headphones", "at": "2026-12-29T11:53:26.977256+00:00", "elapsed": 315.584, "stage": "succeeded", "attempt": 2}
+{"product": "Headphones", "at": "2026-12-29T11:53:27.107533+00:00", "elapsed": 315.715, "codec": "h264", "duration": "15.000000", "size": [720, 720], "bytes": 70526}
+{"product": "Headphones", "at": "2026-12-29T11:53:27.424149+00:00", "elapsed": 316.031, "decoded": true}
+{"product": "Headphones", "at": "2026-12-29T11:53:27.489878+00:00", "elapsed": 316.097, "ledger": ["consume", "reserve"], "available": 9, "consumed": 1, "reserved": 0}
+{"product": "Headphones", "at": "2026-12-29T11:53:27.509395+00:00", "elapsed": 316.117, "metrics": ["ai_available 1.0", "ai_inferences_total{result=\"success\"} 9.0", "ai_inferences_total{result=\"timeout\"} 0.0", "ai_inferences_total{result=\"invalid\"} 0.0", "ai_inferences_total{result=\"error\"} 0.0", "ai_tokens_total 3813.0", "ai_latency_seconds_sum 466.53659980699985", "render_seconds_sum 7.474663189999944", "render_failures_total 0.0"]}
+{"product": "Backpack", "at": "2026-12-29T11:53:27.761167+00:00", "elapsed": 0.041, "status": "accepted", "job": "b9d9b4de-0389-4625-a17b-202d1e7822c6"}
+{"product": "Backpack", "at": "2026-12-29T11:53:27.768104+00:00", "elapsed": 0.048, "stage": "queued", "attempt": 0}
+{"product": "Backpack", "at": "2026-12-29T11:53:59.905946+00:00", "elapsed": 32.187, "stage": "ANALYZING_PRODUCT", "attempt": 1}
+{"product": "Backpack", "at": "2026-12-29T11:54:28.093612+00:00", "elapsed": 60.377, "stage": "GENERATING_SCRIPT", "attempt": 1}
+{"product": "Backpack", "at": "2026-12-29T11:54:48.216915+00:00", "elapsed": 80.502, "stage": "GENERATING_STORYBOARD", "attempt": 1}
+{"product": "Backpack", "at": "2026-12-29T11:55:44.582791+00:00", "elapsed": 136.872, "stage": "review", "attempt": 1}
+{"product": "Backpack", "at": "2026-12-29T11:55:44.592452+00:00", "elapsed": 136.882, "validated": true, "scenes": 3}
+{"product": "Backpack", "at": "2026-12-29T11:55:46.623850+00:00", "elapsed": 138.913, "stage": "simulating_generation", "attempt": 2}
+{"product": "Backpack", "at": "2026-12-29T11:56:16.768150+00:00", "elapsed": 169.059, "stage": "rendering_video", "attempt": 2}
+{"product": "Backpack", "at": "2026-12-29T11:56:18.780981+00:00", "elapsed": 171.072, "stage": "succeeded", "attempt": 2}
+{"product": "Backpack", "at": "2026-12-29T11:56:18.955580+00:00", "elapsed": 171.247, "codec": "h264", "duration": "15.000000", "size": [720, 720], "bytes": 53982}
+{"product": "Backpack", "at": "2026-12-29T11:56:19.272661+00:00", "elapsed": 171.564, "decoded": true}
+{"product": "Backpack", "at": "2026-12-29T11:56:19.342632+00:00", "elapsed": 171.634, "ledger": ["consume", "reserve"], "available": 9, "consumed": 1, "reserved": 0}
+{"product": "Backpack", "at": "2026-12-29T11:56:19.366599+00:00", "elapsed": 171.658, "metrics": ["ai_available 1.0", "ai_inferences_total{result=\"success\"} 12.0", "ai_inferences_total{result=\"timeout\"} 0.0", "ai_inferences_total{result=\"invalid\"} 0.0", "ai_inferences_total{result=\"error\"} 0.0", "ai_tokens_total 5111.0", "ai_latency_seconds_sum 572.2536002009997", "render_seconds_sum 12.14074456499992", "render_failures_total 0.0"]}

@@ -1,0 +1,23 @@
+{"at": "2026-12-29T11:56:58.418518+00:00", "check": "register"}
+{"at": "2026-12-29T11:56:58.855765+00:00", "check": "credit", "available": 10, "reserved": 0, "consumed": 0}
+{"at": "2026-12-29T11:56:58.956859+00:00", "check": "dashboard"}
+{"at": "2026-12-29T11:56:59.149103+00:00", "check": "studio"}
+{"at": "2026-12-29T11:56:59.387337+00:00", "check": "accepted", "job": "3dbf1c1f-1705-4cc7-86ce-0b84927ecd1e", "state": "queued", "request_id": "28ddd3ee0a2546ae8b988bd58e1c82a1"}
+{"at": "2026-12-29T11:56:59.475912+00:00", "check": "queued"}
+{"at": "2026-12-29T11:56:59.518244+00:00", "check": "credit", "available": 9, "reserved": 1, "consumed": 0}
+{"at": "2026-12-29T11:57:01.907262+00:00", "check": "processing"}
+{"at": "2026-12-29T11:57:31.359172+00:00", "check": "completed", "seconds": 32.22}
+{"at": "2026-12-29T11:57:31.460048+00:00", "check": "completed"}
+{"at": "2026-12-29T11:57:31.491551+00:00", "check": "credit", "available": 9, "reserved": 0, "consumed": 1}
+{"at": "2026-12-29T11:57:31.688220+00:00", "check": "credits"}
+{"at": "2026-12-29T11:57:32.250587+00:00", "check": "history"}
+{"at": "2026-12-29T11:57:32.312636+00:00", "check": "mobile"}
+{"at": "2026-12-29T11:57:32.873926+00:00", "check": "isolation", "job": 404, "video": 404, "admin": 403, "signed_out": 401}
+{"at": "2026-12-29T11:57:34.645614+00:00", "check": "credit", "available": 8, "reserved": 1, "consumed": 1}
+{"at": "2026-12-29T11:58:36.120831+00:00", "check": "failed"}
+{"at": "2026-12-29T11:58:36.133045+00:00", "check": "credit", "available": 9, "reserved": 0, "consumed": 1}
+{"at": "2026-12-29T11:58:36.144232+00:00", "check": "permanent failure", "attempts": 2, "job": "86a87a14-db55-44c5-9941-9cdb647a4183"}
+{"at": "2026-12-29T11:58:36.324475+00:00", "check": "released"}
+Promoted. Sign in again.
+{"at": "2026-12-29T11:58:39.364576+00:00", "check": "admin"}
+{"at": "2026-12-29T11:58:39.368028+00:00", "check": "passed", "extended": true, "browser": "161.0.8219.4"}

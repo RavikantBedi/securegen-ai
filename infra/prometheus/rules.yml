@@ -1,0 +1,147 @@
+{
+  "groups": [
+    {
+      "name": "studio",
+      "rules": [
+        {
+          "alert": "FrontendGenerationBroken",
+          "expr": "journey_ok == 0 or up{job=\"probe\"} == 0 or absent(journey_ok) or time() - journey_checked_seconds > 120",
+          "for": "10s",
+          "labels": {
+            "severity": "page"
+          },
+          "annotations": {
+            "summary": "Check Generate destination and roll back edge"
+          }
+        },
+        {
+          "alert": "WorkerOffline",
+          "expr": "sg_worker_up{mode=\"simulation\"} == 0 or up{job=\"api\"} == 0",
+          "for": "10s",
+          "labels": {
+            "severity": "page"
+          },
+          "annotations": {
+            "summary": "Check API, Redis and worker heartbeat"
+          }
+        },
+        {
+          "alert": "ReconcilerOffline",
+          "expr": "sg_reconciler_up == 0",
+          "for": "15s",
+          "annotations": {"summary": "Check publisher, Redis and database. Inspect overdue reservations."}
+        },
+        {
+          "alert": "Backlog",
+          "expr": "sg_queue_depth{mode=\"simulation\"} > 20",
+          "for": "10s",
+          "labels": {
+            "severity": "page"
+          },
+          "annotations": {
+            "summary": "Inspect queue age and scale workers"
+          }
+        },
+        {
+          "alert": "FailedJobs",
+          "expr": "delta(sg_jobs{status=\"failed\"}[5m]) > 2",
+          "for": "10s",
+          "labels": {
+            "severity": "page"
+          },
+          "annotations": {
+            "summary": "Inspect failed attempts and holds"
+          }
+        },
+        {
+          "alert": "LedgerMismatch",
+          "expr": "sg_mismatches > 0",
+          "for": "10s",
+          "labels": {
+            "severity": "page"
+          },
+          "annotations": {
+            "summary": "Pause submission and reconcile ledger"
+          }
+        },
+        {
+          "alert": "AuthorizationDenials",
+          "expr": "increase(sg_security_total{event=\"denied\"}[2m]) >= 3",
+          "for": "10s",
+          "labels": {
+            "severity": "page"
+          },
+          "annotations": {
+            "summary": "Review security events and session scope"
+          }
+        },
+        {
+          "alert": "RateLimitBurst",
+          "expr": "increase(sg_security_total{event=\"limited\"}[2m]) >= 2",
+          "for": "10s",
+          "labels": {
+            "severity": "page"
+          },
+          "annotations": {
+            "summary": "Review request volume and quotas"
+          }
+        },
+        {
+          "alert": "LocalModelOffline",
+          "expr": "ai_available{job=\"ai\"} == 0 or (sg_ai_enabled == 1 and on() sg_worker_up{mode=\"ai\"} == 0)",
+          "for": "10s",
+          "labels": {
+            "severity": "page"
+          },
+          "annotations": {
+            "summary": "Inspect local server authentication"
+          }
+        },
+        {
+          "alert": "InferenceErrors",
+          "expr": "sum(increase(ai_inferences_total{result!=\"success\"}[5m])) > 2",
+          "for": "10s",
+          "labels": {
+            "severity": "page"
+          },
+          "annotations": {
+            "summary": "Check schema and resource load"
+          }
+        },
+        {
+          "alert": "InferenceTimeout",
+          "expr": "increase(ai_inferences_total{result=\"timeout\"}[5m]) > 0",
+          "for": "10s",
+          "labels": {
+            "severity": "page"
+          },
+          "annotations": {
+            "summary": "Check context budget"
+          }
+        },
+        {
+          "alert": "AIBacklog",
+          "expr": "sg_queue_depth{mode=\"ai\"} > 3",
+          "for": "10s",
+          "labels": {
+            "severity": "page"
+          },
+          "annotations": {
+            "summary": "Review AI wait times"
+          }
+        },
+        {
+          "alert": "RenderFailure",
+          "expr": "increase(render_failures_total[5m]) > 0",
+          "for": "10s",
+          "labels": {
+            "severity": "page"
+          },
+          "annotations": {
+            "summary": "Check encoder logs"
+          }
+        }
+      ]
+    }
+  ]
+}

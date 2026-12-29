@@ -1,0 +1,386 @@
+[
+  {
+    "url": "http://127.0.0.1:8080/",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/style.css",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/app.js",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/art.svg",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/register",
+    "status": 201
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/login",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/me",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs?page=1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/me",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/generate",
+    "status": 202
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/me",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/14767181-fcc3-4058-8781-cfacba07f053",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/14767181-fcc3-4058-8781-cfacba07f053",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/me",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/style.css",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/app.js",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/me",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/14767181-fcc3-4058-8781-cfacba07f053",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/style.css",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/app.js",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/me",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/14767181-fcc3-4058-8781-cfacba07f053",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/14767181-fcc3-4058-8781-cfacba07f053",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/14767181-fcc3-4058-8781-cfacba07f053",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/14767181-fcc3-4058-8781-cfacba07f053",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/14767181-fcc3-4058-8781-cfacba07f053",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/14767181-fcc3-4058-8781-cfacba07f053",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/14767181-fcc3-4058-8781-cfacba07f053",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/14767181-fcc3-4058-8781-cfacba07f053",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/14767181-fcc3-4058-8781-cfacba07f053",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/14767181-fcc3-4058-8781-cfacba07f053",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/14767181-fcc3-4058-8781-cfacba07f053",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/14767181-fcc3-4058-8781-cfacba07f053",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/14767181-fcc3-4058-8781-cfacba07f053",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/14767181-fcc3-4058-8781-cfacba07f053",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/me",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/me",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/credits/history?page=1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/logout",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/art.svg",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/login",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/me",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs?page=1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/me",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/style.css",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/app.js",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/me",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs?page=1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/me",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/generate",
+    "status": 202
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/me",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/me",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/me",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs/5a0af294-8f32-4853-82d5-74cc102eebc1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/me",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/me",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/credits/history?page=1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/art.svg",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/login",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/me",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/jobs?page=1",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/me",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:8080/api/admin",
+    "status": 200
+  }
+]

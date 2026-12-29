@@ -1,0 +1,86 @@
+2026-12-29 04:52:19.564935+00:00 sg-check-f6da5a01f0a2
+Schema v2 ready
+Schema v2 ready
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /app
+plugins: anyio-4.16.0
+collecting ... collected 11 items
+
+backend/test_core.py::test_invalid_input[change0] PASSED
+backend/test_core.py::test_invalid_input[change1] PASSED
+backend/test_core.py::test_invalid_input[change2] PASSED
+backend/test_core.py::test_invalid_input[change3] PASSED
+backend/test_core.py::test_privileges PASSED
+backend/test_core.py::test_outbox_on_redis_loss_and_db_rollback Fictional account {'available': 9, 'reserved': 1, 'consumed': 0}
+PASSED
+backend/test_core.py::test_lost_ack_and_duplicate_delivery Fictional account {'available': 9, 'reserved': 1, 'consumed': 0}
+Fictional account {'available': 9, 'reserved': 0, 'consumed': 1}
+Fictional account {'available': 9, 'reserved': 1, 'consumed': 0}
+Fictional account {'available': 9, 'reserved': 0, 'consumed': 1}
+PASSED
+backend/test_core.py::test_lease_recovery_and_fencing {"timestamp": "2026-12-29T04:52:39.481284+00:00", "service": "reconcile", "environment": "assessment", "event": "recovered", "severity": "INFO", "status": "retrying", "job_id": "081f876c-aa40-48b8-980a-14f20cb561e5", "request_id": "test"}
+Fictional account {'available': 9, 'reserved': 1, 'consumed': 0}
+Fictional account {'available': 10, 'reserved': 0, 'consumed': 0}
+PASSED
+backend/test_core.py::test_abandoned_reservation {"timestamp": "2026-12-29T04:52:39.522115+00:00", "service": "reconcile", "environment": "assessment", "event": "recovered", "severity": "INFO", "status": "failed", "job_id": "0a41791b-ece8-449b-b3c9-389d6fb2738c", "request_id": "test"}
+Fictional account {'available': 10, 'reserved': 0, 'consumed': 0}
+PASSED
+backend/test_core.py::test_isolation_and_idempotency {"timestamp": "2026-12-29T04:52:39.776065+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "72c4ef1056d44e35af72e478d2baa858", "status": 201, "route": "/api/register", "duration": 0.2048847719999003, "error": null, "job_id": null}
+{"timestamp": "2026-12-29T04:52:39.922899+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "b91576782b2f400c9af3e858341dff5b", "status": 200, "route": "/api/login", "duration": 0.136283834999972, "error": null, "job_id": null}
+{"timestamp": "2026-12-29T04:52:40.067456+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "8aff3715e9da497b8993a8e85e500a7e", "status": 201, "route": "/api/register", "duration": 0.12721071900000425, "error": null, "job_id": null}
+{"timestamp": "2026-12-29T04:52:40.223261+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "b51399ad18de400297ecca279a2d03c7", "status": 200, "route": "/api/login", "duration": 0.14139910699998381, "error": null, "job_id": null}
+{"timestamp": "2026-12-29T04:52:40.352858+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "8325f8e908054c14bfb53d0d1fb815f2", "status": 202, "route": "/api/generate", "duration": 0.08351880700001857, "error": null, "job_id": "227b92ba-8f1a-4a9c-9b6d-248579e18714"}
+{"timestamp": "2026-12-29T04:52:40.361216+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "d7907ae48b454e1a8131bcf1d95420ef", "status": 202, "route": "/api/generate", "duration": 0.10559254300005705, "error": null, "job_id": "227b92ba-8f1a-4a9c-9b6d-248579e18714"}
+{"timestamp": "2026-12-29T04:52:40.366364+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "10057e62a06144d1ac2e8c77160e50a3", "status": 202, "route": "/api/generate", "duration": 0.09065799500001503, "error": null, "job_id": "227b92ba-8f1a-4a9c-9b6d-248579e18714"}
+{"timestamp": "2026-12-29T04:52:40.377325+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "087dc1466c22481ea41722fda4b187b0", "status": 202, "route": "/api/generate", "duration": 0.09697711100000106, "error": null, "job_id": "227b92ba-8f1a-4a9c-9b6d-248579e18714"}
+{"timestamp": "2026-12-29T04:52:40.390290+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "95b6c203412e4f7d8620e12be19e0225", "status": 202, "route": "/api/generate", "duration": 0.10747000600008505, "error": null, "job_id": "227b92ba-8f1a-4a9c-9b6d-248579e18714"}
+{"timestamp": "2026-12-29T04:52:40.394279+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "3d8032b0ea7f4d02924408d818351e06", "status": 202, "route": "/api/generate", "duration": 0.1199099739999383, "error": null, "job_id": "227b92ba-8f1a-4a9c-9b6d-248579e18714"}
+{"timestamp": "2026-12-29T04:52:40.455825+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "544d47487cfe421994d9587cd4aa2dae", "status": 409, "route": "/api/generate", "duration": 0.01006421500005672, "error": null, "job_id": null}
+{"timestamp": "2026-12-29T04:52:40.504723+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "46f694d440904ce986a3ace025d127fa", "status": 200, "route": "/api/jobs/{id}", "duration": 0.02357198499998958, "error": null, "job_id": null}
+{"timestamp": "2026-12-29T04:52:40.525478+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "c39beefb7e4b49babbbd3103222686ba", "status": 404, "route": "/api/jobs/{id}", "duration": 0.010451075999981185, "error": null, "job_id": null}
+{"timestamp": "2026-12-29T04:52:40.543898+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "e2c16622a60f4fa2b3542afa501b8188", "status": 404, "route": "/api/jobs/{id}/video", "duration": 0.008712328000001435, "error": null, "job_id": null}
+{"timestamp": "2026-12-29T04:52:40.564047+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "2a483f57ceb64b11a4611a6d9de4960a", "status": 404, "route": "/api/jobs/{id}/retry", "duration": 0.010629090000065844, "error": null, "job_id": null}
+{"timestamp": "2026-12-29T04:52:40.586683+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "d3a0f6a386b04302b42fe2cd1f76d17c", "status": 403, "route": "/api/admin", "duration": 0.010492217999967579, "error": null, "job_id": null}
+{"timestamp": "2026-12-29T04:52:40.612084+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "5f6e1f222d4043e69a10a78aca800f35", "status": 200, "route": "/api/jobs", "duration": 0.015665012999988903, "error": null, "job_id": null}
+{"timestamp": "2026-12-29T04:52:40.635763+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "d7f85cd3858442fbbe299390dbb757f2", "status": 200, "route": "/api/credits/history", "duration": 0.014446811999960119, "error": null, "job_id": null}
+{"timestamp": "2026-12-29T04:52:40.697744+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "06aeded721ea4fe4bd54f940f9cedf50", "status": 200, "route": "/api/me", "duration": 0.02744874899997285, "error": null, "job_id": null}
+{"timestamp": "2026-12-29T04:52:40.717599+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "11590732f8ff4a39a19694404654736e", "status": 403, "route": "unknown", "duration": 0.0090458369999169, "error": null, "job_id": null}
+{"timestamp": "2026-12-29T04:52:40.737102+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "694c18838cfd43edb06e5787314ef76d", "status": 200, "route": "/api/logout", "duration": 0.006994926999936979, "error": null, "job_id": null}
+{"timestamp": "2026-12-29T04:52:40.761954+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "9bb019cecfca402db435b884349fc330", "status": 401, "route": "/api/jobs/{id}", "duration": 0.0076143150000689275, "error": null, "job_id": null}
+PASSED
+backend/test_core.py::test_concurrent_last_credit {"timestamp": "2026-12-29T04:52:40.999151+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "2b210c322fca45bfa8fb0088831a69c1", "status": 201, "route": "/api/register", "duration": 0.22148039499995775, "error": null, "job_id": null}
+{"timestamp": "2026-12-29T04:52:41.147837+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "63545870a6354172ab59d44f36ffcc57", "status": 200, "route": "/api/login", "duration": 0.13896050699997886, "error": null, "job_id": null}
+{"timestamp": "2026-12-29T04:52:41.183991+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "63068f708c354595ae9d4552f84f8f74", "status": 202, "route": "/api/generate", "duration": 0.026597560000027443, "error": null, "job_id": "5c26204d-4374-4215-84a9-bb335b2bade5"}
+{"timestamp": "2026-12-29T04:52:41.241390+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "a51325824cd9473385c6a3976242c229", "status": 202, "route": "/api/generate", "duration": 0.03809335200003261, "error": null, "job_id": "8d9e3391-1741-455c-b7fd-9ddcce2d8580"}
+{"timestamp": "2026-12-29T04:52:41.270603+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "0fa7075cc1e74eeda8c5809c3660723c", "status": 202, "route": "/api/generate", "duration": 0.019922669000038695, "error": null, "job_id": "53c31338-e4c0-4e98-a3be-b655a229961b"}
+{"timestamp": "2026-12-29T04:52:41.301146+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "1b00f3c8dbee4334a7e503086105d880", "status": 202, "route": "/api/generate", "duration": 0.020742229000006773, "error": null, "job_id": "05681021-0277-472b-8e74-223e8d53ee46"}
+{"timestamp": "2026-12-29T04:52:41.334799+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "5166200a20b44a028ae9c558e483c231", "status": 202, "route": "/api/generate", "duration": 0.023453709000023082, "error": null, "job_id": "25d49644-7248-4d5a-9659-ac60312eadff"}
+{"timestamp": "2026-12-29T04:52:41.357550+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "18f3985425b845a78d10e6538401d707", "status": 202, "route": "/api/generate", "duration": 0.013361324999891622, "error": null, "job_id": "f6e8e825-4766-4d65-be0d-92ff277e5791"}
+{"timestamp": "2026-12-29T04:52:41.386143+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "6cda34a9194f4faf9035ed5ac12296d6", "status": 202, "route": "/api/generate", "duration": 0.018210128999953668, "error": null, "job_id": "b9e0b5b0-817c-4075-9504-0f74252dd338"}
+{"timestamp": "2026-12-29T04:52:41.410902+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "94679a915f7e48ad8bb89226289ef49a", "status": 202, "route": "/api/generate", "duration": 0.013262330000088696, "error": null, "job_id": "5d807aba-fe64-48f7-92a3-0cd2a0b98e63"}
+{"timestamp": "2026-12-29T04:52:41.434003+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "6c0714b44983444bbda8e93ffa2cd47c", "status": 202, "route": "/api/generate", "duration": 0.013532822999991367, "error": null, "job_id": "44b4dc47-c698-4ce3-a5cf-94f605f0a065"}
+{"timestamp": "2026-12-29T04:52:41.453082+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "4a1c60ab7836455bad1aa93916aa0269", "status": 200, "route": "/api/me", "duration": 0.009492688000023008, "error": null, "job_id": null}
+{"timestamp": "2026-12-29T04:52:41.565062+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "a7937968d6ea4b5e952e1ba9d6644c14", "status": 202, "route": "/api/generate", "duration": 0.05672086699996726, "error": null, "job_id": "f199f45c-0046-43d9-aae3-4c60991ad056"}
+{"timestamp": "2026-12-29T04:52:41.577463+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "9b57ff0dc3bf4648bd0923d20413a850", "status": 409, "route": "/api/generate", "duration": 0.06639288300004864, "error": null, "job_id": null}
+{"timestamp": "2026-12-29T04:52:41.580486+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "018cee5b888844bf9107f065d02a9b81", "status": 409, "route": "/api/generate", "duration": 0.062478634999934, "error": null, "job_id": null}
+{"timestamp": "2026-12-29T04:52:41.593441+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "dd6cefe212bb4354ad4a2ba48e6f731d", "status": 409, "route": "/api/generate", "duration": 0.0715943759998936, "error": null, "job_id": null}
+{"timestamp": "2026-12-29T04:52:41.599741+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "ab1e242d877242a5870c0a22cf23d7dc", "status": 409, "route": "/api/generate", "duration": 0.08440217999998367, "error": null, "job_id": null}
+{"timestamp": "2026-12-29T04:52:41.611995+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "08e8d2d6eb744308be0cb9c17f3f68a2", "status": 409, "route": "/api/generate", "duration": 0.07841037499997583, "error": null, "job_id": null}
+Concurrent last-credit results [202, 409, 409, 409, 409, 409]
+{"timestamp": "2026-12-29T04:52:41.674768+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "baefd27b2e5e4a96a9e952295dadbc7c", "status": 200, "route": "/api/me", "duration": 0.04879487699997753, "error": null, "job_id": null}
+{"timestamp": "2026-12-29T04:52:41.700808+00:00", "service": "api", "environment": "assessment", "event": "request", "severity": "INFO", "request_id": "f337c0702ce74d4fb6e6cce12c86633e", "status": 200, "route": "/api/jobs", "duration": 0.016796028000044316, "error": null, "job_id": null}
+PASSED
+
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 11 passed, 1 warning in 5.87s =========================
+2026-12-29 04:52:54.861280+00:00 {'queued': 11, 'processing': 0, 'retrying': 0, 'failed': 0, 'succeeded': 0, 'review': 0} Redis 11 mismatches 0
+[{'available': 0, 'reserved': 10, 'consumed': 0}, {'available': 9, 'reserved': 1, 'consumed': 0}, {'available': 10, 'reserved': 0, 'consumed': 0}]
+2026-12-29 04:53:29.646470+00:00 {'queued': 0, 'processing': 0, 'retrying': 0, 'failed': 0, 'succeeded': 11, 'review': 0} Redis 0 mismatches 0
+[{'available': 0, 'reserved': 0, 'consumed': 10}, {'available': 9, 'reserved': 0, 'consumed': 1}, {'available': 10, 'reserved': 0, 'consumed': 0}]
+Processing durations in seconds [30.040959, 30.023011, 30.043968, 30.041914, 30.026777, 30.027446, 30.03988, 30.041478, 30.04913, 30.059533, 30.043341]

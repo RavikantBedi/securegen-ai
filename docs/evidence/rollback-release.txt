@@ -1,0 +1,132 @@
+{"at": "2026-12-29T04:58:40.529272+00:00", "check": "register"}
+{"at": "2026-12-29T04:58:41.191944+00:00", "check": "credit", "available": 10, "reserved": 0, "consumed": 0}
+{"at": "2026-12-29T04:58:41.320022+00:00", "check": "dashboard"}
+{"at": "2026-12-29T04:58:41.585473+00:00", "check": "studio"}
+{"at": "2026-12-29T04:58:41.840626+00:00", "check": "accepted", "job": "80b46bf0-79d2-4cb2-8380-71602f7bdd7b", "state": "queued", "request_id": "5d628809dbbf4efc9c164e9eb0970318"}
+{"at": "2026-12-29T04:58:41.955648+00:00", "check": "queued"}
+{"at": "2026-12-29T04:58:42.003781+00:00", "check": "credit", "available": 9, "reserved": 1, "consumed": 0}
+{"at": "2026-12-29T04:58:43.981130+00:00", "check": "processing"}
+{"at": "2026-12-29T04:59:14.322463+00:00", "check": "completed", "seconds": 32.73}
+{"at": "2026-12-29T04:59:14.434772+00:00", "check": "completed"}
+{"at": "2026-12-29T04:59:14.450096+00:00", "check": "credit", "available": 9, "reserved": 0, "consumed": 1}
+{"at": "2026-12-29T04:59:14.691494+00:00", "check": "credits"}
+{"at": "2026-12-29T04:59:15.371307+00:00", "check": "history"}
+{"at": "2026-12-29T04:59:15.440787+00:00", "check": "mobile"}
+{"at": "2026-12-29T04:59:16.188117+00:00", "check": "isolation", "job": 404, "video": 404, "admin": 403, "signed_out": 401}
+{"at": "2026-12-29T04:59:16.190129+00:00", "check": "passed", "extended": false, "browser": "161.0.8219.4"}
+2026-12-29T11:46:06.1595592Z fresh
+alertmanager prom/alertmanager:v0.28.1@sha256:27c475db5fb156cab31d5c18a4251ac7ed567746a2483ff264516437a39b15ba Up 2 minutes
+api securegen-app:v2a Up 2 minutes (healthy)
+db postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325 Up 2 minutes (healthy)
+edge securegen-edge:v2a Up 2 minutes
+grafana grafana/grafana:12.2.1@sha256:35c41e0fd0295f5d0ee5db7e780cf33506abfaf47686196f825364889dee878b Up 2 minutes
+inbox securegen-app:v2a Up 2 minutes
+probe securegen-probe:v2a Up 2 minutes
+prometheus prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996 Up 2 minutes
+reconcile securegen-app:v2a Up 27 seconds
+redis redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe Up 2 minutes (healthy)
+worker securegen-app:v2a Up 2 minutes
+  <title>SecureGen AI</title>
+              now              | version |            applied            
+-------------------------------+---------+-------------------------------
+ 2026-12-29 11:46:07.684254+00 |       2 | 2026-12-29 04:58:24.786101+00
+(1 row)
+
+                  id                  |  status   | consumed | held_once 
+--------------------------------------+-----------+----------+-----------
+ 80b46bf0-79d2-4cb2-8380-71602f7bdd7b | succeeded |        1 |         1
+(1 row)
+
+ invalid_balances 
+------------------
+                0
+(1 row)
+
+{"at": "2026-12-29T11:46:59.528283+00:00", "check": "register"}
+{"at": "2026-12-29T11:47:00.713154+00:00", "check": "credit", "available": 10, "reserved": 0, "consumed": 0}
+{"at": "2026-12-29T11:47:00.945543+00:00", "check": "dashboard"}
+{"at": "2026-12-29T11:47:01.412447+00:00", "check": "studio"}
+{"at": "2026-12-29T11:47:01.750248+00:00", "check": "accepted", "job": "ccd11971-fa8a-4936-9415-a0f9fb52f916", "state": "queued", "request_id": "fc7d8d3eeaac401692243400f5410fa8"}
+{"at": "2026-12-29T11:47:01.876828+00:00", "check": "queued"}
+{"at": "2026-12-29T11:47:01.962716+00:00", "check": "credit", "available": 9, "reserved": 1, "consumed": 0}
+{"at": "2026-12-29T11:47:03.938752+00:00", "check": "processing"}
+{"at": "2026-12-29T11:47:34.294333+00:00", "check": "completed", "seconds": 32.88}
+{"at": "2026-12-29T11:47:34.376064+00:00", "check": "completed"}
+{"at": "2026-12-29T11:47:34.401023+00:00", "check": "credit", "available": 9, "reserved": 0, "consumed": 1}
+{"at": "2026-12-29T11:47:34.648250+00:00", "check": "credits"}
+{"at": "2026-12-29T11:47:35.175057+00:00", "check": "history"}
+{"at": "2026-12-29T11:47:35.237684+00:00", "check": "mobile"}
+{"at": "2026-12-29T11:47:36.031154+00:00", "check": "isolation", "job": 404, "video": 404, "admin": 403, "signed_out": 401}
+{"at": "2026-12-29T11:47:36.035537+00:00", "check": "passed", "extended": false, "browser": "161.0.8219.4"}
+2026-12-29T11:47:36.4219064Z forward
+alertmanager prom/alertmanager:v0.28.1@sha256:27c475db5fb156cab31d5c18a4251ac7ed567746a2483ff264516437a39b15ba Up 4 minutes
+api securegen-app:v2b Up 51 seconds (healthy)
+db postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325 Up 4 minutes (healthy)
+edge securegen-edge:v2b Up 43 seconds
+grafana grafana/grafana:12.2.1@sha256:35c41e0fd0295f5d0ee5db7e780cf33506abfaf47686196f825364889dee878b Up 4 minutes
+inbox securegen-app:v2b Up 55 seconds
+probe securegen-probe:v2b Up 42 seconds
+prometheus prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996 Up 4 minutes
+reconcile securegen-app:v2b Up 51 seconds
+redis redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe Up 4 minutes (healthy)
+worker securegen-app:v2b Up 51 seconds
+  <title>SecureGen AI · v2b rehearsal</title>
+              now              | version |            applied            
+-------------------------------+---------+-------------------------------
+ 2026-12-29 11:47:37.732118+00 |       2 | 2026-12-29 04:58:24.786101+00
+(1 row)
+
+                  id                  |  status   | consumed | held_once 
+--------------------------------------+-----------+----------+-----------
+ 80b46bf0-79d2-4cb2-8380-71602f7bdd7b | succeeded |        1 |         1
+(1 row)
+
+ invalid_balances 
+------------------
+                0
+(1 row)
+
+{"at": "2026-12-29T11:48:29.745771+00:00", "check": "register"}
+{"at": "2026-12-29T11:48:30.922420+00:00", "check": "credit", "available": 10, "reserved": 0, "consumed": 0}
+{"at": "2026-12-29T11:48:31.037869+00:00", "check": "dashboard"}
+{"at": "2026-12-29T11:48:31.322016+00:00", "check": "studio"}
+{"at": "2026-12-29T11:48:31.576478+00:00", "check": "accepted", "job": "832feb95-bdd7-4624-803b-5c5abb2a39bc", "state": "queued", "request_id": "6d8ef9be8650409e82fd4285ae71f98f"}
+{"at": "2026-12-29T11:48:31.703739+00:00", "check": "queued"}
+{"at": "2026-12-29T11:48:31.757144+00:00", "check": "credit", "available": 9, "reserved": 1, "consumed": 0}
+{"at": "2026-12-29T11:48:33.718559+00:00", "check": "processing"}
+{"at": "2026-12-29T11:49:03.849362+00:00", "check": "completed", "seconds": 32.53}
+{"at": "2026-12-29T11:49:03.964230+00:00", "check": "completed"}
+{"at": "2026-12-29T11:49:03.992201+00:00", "check": "credit", "available": 9, "reserved": 0, "consumed": 1}
+{"at": "2026-12-29T11:49:04.227839+00:00", "check": "credits"}
+{"at": "2026-12-29T11:49:04.934094+00:00", "check": "history"}
+{"at": "2026-12-29T11:49:05.031201+00:00", "check": "mobile"}
+{"at": "2026-12-29T11:49:06.014111+00:00", "check": "isolation", "job": 404, "video": 404, "admin": 403, "signed_out": 401}
+{"at": "2026-12-29T11:49:06.023266+00:00", "check": "passed", "extended": false, "browser": "161.0.8219.4"}
+2026-12-29T11:49:07.6785517Z rollback
+alertmanager prom/alertmanager:v0.28.1@sha256:27c475db5fb156cab31d5c18a4251ac7ed567746a2483ff264516437a39b15ba Up 5 minutes
+api securegen-app:v2a Up 52 seconds (healthy)
+db postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325 Up 5 minutes (healthy)
+edge securegen-edge:v2a Up 45 seconds
+grafana grafana/grafana:12.2.1@sha256:35c41e0fd0295f5d0ee5db7e780cf33506abfaf47686196f825364889dee878b Up 5 minutes
+inbox securegen-app:v2a Up 52 seconds
+probe securegen-probe:v2a Up 44 seconds
+prometheus prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996 Up 5 minutes
+reconcile securegen-app:v2a Up 52 seconds
+redis redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe Up 5 minutes (healthy)
+worker securegen-app:v2a Up 52 seconds
+  <title>SecureGen AI</title>
+              now              | version |            applied            
+-------------------------------+---------+-------------------------------
+ 2026-12-29 11:49:09.593698+00 |       2 | 2026-12-29 04:58:24.786101+00
+(1 row)
+
+                  id                  |  status   | consumed | held_once 
+--------------------------------------+-----------+----------+-----------
+ 80b46bf0-79d2-4cb2-8380-71602f7bdd7b | succeeded |        1 |         1
+(1 row)
+
+ invalid_balances 
+------------------
+                0
+(1 row)
+

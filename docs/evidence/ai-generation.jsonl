@@ -1,0 +1,4 @@
+{"product": "Coffee mug", "elapsed": 1.078, "stage": "ANALYZING_PRODUCT"}
+{"product": "Coffee mug", "elapsed": 33.875, "stage": "GENERATING_SCRIPT"}
+{"product": "Coffee mug", "elapsed": 81.141, "stage": "GENERATING_STORYBOARD"}
+{"product": "Coffee mug", "elapsed": 188.172, "stage": "VALIDATED"}

@@ -1,0 +1,13 @@
+{"product": "Coffee mug", "at": "2026-12-29T04:46:53.939619+00:00", "elapsed": 0.472, "status": "accepted", "job": "033c5f7f-7a34-4fc4-a55c-39e708936d90"}
+{"product": "Coffee mug", "at": "2026-12-29T04:46:53.955704+00:00", "elapsed": 0.488, "stage": "queued", "attempt": 0}
+{"product": "Coffee mug", "at": "2026-12-29T04:46:55.972621+00:00", "elapsed": 2.505, "stage": "ANALYZING_PRODUCT", "attempt": 1}
+{"product": "Coffee mug", "at": "2026-12-29T04:47:38.366678+00:00", "elapsed": 44.904, "stage": "GENERATING_SCRIPT", "attempt": 1}
+{"product": "Coffee mug", "at": "2026-12-29T04:48:06.557205+00:00", "elapsed": 73.095, "stage": "GENERATING_STORYBOARD", "attempt": 1}
+{"product": "Coffee mug", "at": "2026-12-29T04:51:07.837440+00:00", "elapsed": 254.389, "stage": "review", "attempt": 1}
+{"product": "Coffee mug", "at": "2026-12-29T04:51:07.850240+00:00", "elapsed": 254.402, "validated": true, "scenes": 3}
+{"product": "Coffee mug", "at": "2026-12-29T04:51:09.876995+00:00", "elapsed": 256.431, "stage": "simulating_generation", "attempt": 2}
+{"product": "Coffee mug", "at": "2026-12-29T04:51:39.996512+00:00", "elapsed": 286.553, "stage": "rendering_video", "attempt": 2}
+{"product": "Coffee mug", "at": "2026-12-29T04:51:42.003352+00:00", "elapsed": 288.56, "stage": "succeeded", "attempt": 2}
+{"product": "Coffee mug", "at": "2026-12-29T04:51:42.095731+00:00", "elapsed": 288.652, "codec": "h264", "duration": "15.000000", "size": [720, 720], "bytes": 57702}
+{"product": "Coffee mug", "at": "2026-12-29T04:51:42.142560+00:00", "elapsed": 288.699, "ledger": ["consume", "reserve"], "available": 9, "consumed": 1, "reserved": 0}
+{"product": "Coffee mug", "at": "2026-12-29T04:51:42.159638+00:00", "elapsed": 288.716, "metrics": ["ai_available 1.0", "ai_inferences_total{result=\"success\"} 3.0", "ai_inferences_total{result=\"timeout\"} 1.0", "ai_inferences_total{result=\"invalid\"} 0.0", "ai_inferences_total{result=\"error\"} 0.0", "ai_tokens_total 1380.0", "ai_latency_seconds_sum 251.2064217690001", "render_seconds_sum 2.387527901999988", "render_failures_total 0.0"]}

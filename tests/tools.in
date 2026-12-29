@@ -1,0 +1,8 @@
+-r ../scripts/probe.in
+httpx
+pillow
+pytest
+ruff
+mypy
+reportlab
+pymupdf

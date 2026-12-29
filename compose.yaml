@@ -1,0 +1,140 @@
+name: securegen
+x-env: &runtime
+  DATABASE_URL: postgresql://securegen_app:${APP_PASSWORD:?run setup}@db/securegen
+  REDIS_URL: redis://:${REDIS_PASSWORD:?run setup}@redis:6379/0
+  AI_ENABLED: ${AI_ENABLED:-false}
+  APP_ENV: ${APP_ENV:-assessment}
+  WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-5}
+x-base: &base
+  image: securegen-app:${VERSION:-dev}
+  environment: *runtime
+  networks: [private]
+  restart: unless-stopped
+  security_opt: [no-new-privileges:true]
+  depends_on:
+    migrate: {condition: service_completed_successfully}
+    redis: {condition: service_healthy}
+services:
+  inbox:
+    image: securegen-app:${VERSION:-dev}
+    command: python scripts/inbox.py
+    networks: [private]
+    restart: unless-stopped
+  db:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    environment:
+      POSTGRES_DB: securegen
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run setup}
+    volumes: [pg:/var/lib/postgresql/data]
+    networks: [private]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "securegen"]
+      interval: 3s
+      retries: 20
+  redis:
+    image: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD}
+    command: [sh, -c, 'exec redis-server --appendonly yes --requirepass "$$REDISCLI_AUTH"']
+    volumes: [queue:/data]
+    networks: [private]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+  migrate:
+    image: securegen-app:${VERSION:-dev}
+    build: {context: ., target: app}
+    environment:
+      ADMIN_DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@db/securegen
+      APP_PASSWORD: ${APP_PASSWORD}
+    networks: [private]
+    command: python -m backend.migrate
+    depends_on:
+      db: {condition: service_healthy}
+  api:
+    <<: *base
+    command: uvicorn backend.main:app --host 0.0.0.0 --port 8000 --no-access-log
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready',timeout=3)"]
+      interval: 5s
+      retries: 12
+  worker:
+    <<: *base
+    command: python -m backend.worker
+    stop_grace_period: 100s
+  reconcile:
+    <<: *base
+    command: python -m backend.reconcile
+  aiworker:
+    <<: *base
+    profiles: [ai]
+    image: securegen-media:${VERSION:-dev}
+    build: {context: ., target: media}
+    networks: [private, inference]
+    environment:
+      <<: *runtime
+      AI_PROVIDER: lmstudio
+      LMSTUDIO_BASE_URL: http://host.docker.internal:1234/v1
+      LMSTUDIO_API_KEY: ${LMSTUDIO_API_KEY:-}
+      LMSTUDIO_MODEL: ${LMSTUDIO_MODEL:-qwen/qwen3-vl-8b}
+      LMSTUDIO_TIMEOUT_SECONDS: ${LMSTUDIO_TIMEOUT_SECONDS:-120}
+      LMSTUDIO_MAX_RETRIES: ${LMSTUDIO_MAX_RETRIES:-2}
+      LMSTUDIO_MAX_CONCURRENCY: ${LMSTUDIO_MAX_CONCURRENCY:-1}
+      LMSTUDIO_MAX_OUTPUT_TOKENS: ${LMSTUDIO_MAX_OUTPUT_TOKENS:-1024}
+      LMSTUDIO_TEMPERATURE: ${LMSTUDIO_TEMPERATURE:-0.4}
+    command: python -m backend.aiworker
+    stop_grace_period: 150s
+  edge:
+    image: securegen-edge:${VERSION:-dev}
+    build: {context: ., dockerfile: edge.Dockerfile}
+    restart: unless-stopped
+    networks: [public, private]
+    ports: ["127.0.0.1:${PORT:-8080}:8080"]
+    depends_on:
+      api: {condition: service_healthy}
+  probe:
+    image: securegen-probe:${VERSION:-dev}
+    build: {context: ., dockerfile: probe.Dockerfile}
+    environment: {BASE_URL: "http://edge:8080"}
+    networks: [private]
+    restart: unless-stopped
+    shm_size: 256mb
+    depends_on: [edge]
+  prometheus:
+    image: prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996
+    volumes:
+      - ./infra/prometheus:/etc/prometheus:ro
+      - metrics:/prometheus
+    networks: [private, public]
+    ports: ["127.0.0.1:${PROM_PORT:-9090}:9090"]
+    restart: unless-stopped
+  alertmanager:
+    image: prom/alertmanager:v0.28.1@sha256:27c475db5fb156cab31d5c18a4251ac7ed567746a2483ff264516437a39b15ba
+    volumes: [./infra/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro, alerts:/alertmanager]
+    networks: [private, public]
+    ports: ["127.0.0.1:${ALERT_PORT:-9093}:9093"]
+    restart: unless-stopped
+  grafana:
+    image: grafana/grafana:12.2.1@sha256:35c41e0fd0295f5d0ee5db7e780cf33506abfaf47686196f825364889dee878b
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?run setup}
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+    volumes:
+      - ./infra/grafana:/etc/grafana/provisioning:ro
+      - dashboards:/var/lib/grafana
+    networks: [private, public]
+    ports: ["127.0.0.1:${GRAFANA_PORT:-3000}:3000"]
+    restart: unless-stopped
+volumes:
+  pg:
+  queue:
+  dashboards:
+  metrics:
+  alerts:
+networks:
+  public:
+  private: {internal: true}
+  inference:

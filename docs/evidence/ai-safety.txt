@@ -1,0 +1,11 @@
+test_bounds (scripts.test_ai_safety.Controls.test_bounds) ... ok
+test_images (scripts.test_ai_safety.Controls.test_images) ... ok
+test_invalid_provider (scripts.test_ai_safety.Controls.test_invalid_provider) ... ok
+test_metrics_registry (scripts.test_ai_safety.Controls.test_metrics_registry) ... ok
+test_scene_limits (scripts.test_ai_safety.Controls.test_scene_limits) ... ok
+test_upload_limits (scripts.test_ai_safety.Controls.test_upload_limits) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.516s
+
+OK

@@ -1,0 +1,21 @@
+{"product": "Water bottle", "at": "2026-12-29T04:56:12.686383+00:00", "elapsed": 0.03, "status": "accepted", "job": "229f251f-70ca-4d63-a9d0-24ec04d09e30"}
+{"product": "Water bottle", "at": "2026-12-29T04:56:12.698153+00:00", "elapsed": 0.041, "stage": "queued", "attempt": 0}
+{"product": "Water bottle", "at": "2026-12-29T04:56:14.707229+00:00", "elapsed": 2.05, "stage": "ANALYZING_PRODUCT", "attempt": 1}
+{"product": "Water bottle", "at": "2026-12-29T04:56:40.852430+00:00", "elapsed": 28.198, "stage": "GENERATING_SCRIPT", "attempt": 1}
+{"product": "Water bottle", "at": "2026-12-29T04:56:56.940797+00:00", "elapsed": 44.287, "stage": "GENERATING_STORYBOARD", "attempt": 1}
+{"product": "Water bottle", "at": "2026-12-29T04:57:47.302874+00:00", "elapsed": 94.653, "stage": "review", "attempt": 1}
+{"product": "Water bottle", "at": "2026-12-29T04:57:47.313653+00:00", "elapsed": 94.664, "validated": true, "scenes": 3}
+{"product": "Water bottle", "at": "2026-12-29T04:57:49.363294+00:00", "elapsed": 96.713, "stage": "simulating_generation", "attempt": 2}
+{"product": "Water bottle", "at": "2026-12-29T04:58:19.603051+00:00", "elapsed": 126.956, "stage": "rendering_video", "attempt": 2}
+{"product": "Water bottle", "at": "2026-12-29T04:58:23.637627+00:00", "elapsed": 130.991, "stage": "succeeded", "attempt": 2}
+{"product": "Water bottle", "at": "2026-12-29T04:58:23.933259+00:00", "elapsed": 131.286, "codec": "h264", "duration": "15.000000", "size": [720, 720], "bytes": 46665}
+{"product": "Water bottle", "at": "2026-12-29T04:58:24.351802+00:00", "elapsed": 131.705, "decoded": true}
+{"product": "Water bottle", "at": "2026-12-29T04:58:24.455454+00:00", "elapsed": 131.809, "ledger": ["consume", "reserve"], "available": 9, "consumed": 1, "reserved": 0}
+{"product": "Water bottle", "at": "2026-12-29T04:58:24.490118+00:00", "elapsed": 131.843, "metrics": ["ai_available 1.0", "ai_inferences_total{result=\"success\"} 3.0", "ai_inferences_total{result=\"timeout\"} 0.0", "ai_inferences_total{result=\"invalid\"} 0.0", "ai_inferences_total{result=\"error\"} 0.0", "ai_tokens_total 1164.0", "ai_latency_seconds_sum 92.47221093200005", "render_seconds_sum 4.1465166719999615", "render_failures_total 0.0"]}
+{"product": "Headphones", "at": "2026-12-29T04:58:24.736427+00:00", "elapsed": 0.038, "status": "accepted", "job": "26f735a0-3eb7-46b9-be5c-5f13f8af1775"}
+{"product": "Headphones", "at": "2026-12-29T04:58:24.747180+00:00", "elapsed": 0.049, "stage": "queued", "attempt": 0}
+{"product": "Headphones", "at": "2026-12-29T04:58:26.759895+00:00", "elapsed": 2.062, "stage": "ANALYZING_PRODUCT", "attempt": 1}
+{"product": "Headphones", "at": "2026-12-29T04:59:03.063448+00:00", "elapsed": 38.372, "stage": "GENERATING_SCRIPT", "attempt": 1}
+{"product": "Headphones", "at": "2026-12-29T04:59:33.277869+00:00", "elapsed": 68.584, "stage": "GENERATING_STORYBOARD", "attempt": 1}
+{"product": "Headphones", "at": "2026-12-29T05:00:19.585308+00:00", "elapsed": 114.896, "stage": "retrying", "attempt": 1}
+{"product": "Headphones", "at": "2026-12-29T05:00:21.602048+00:00", "elapsed": 116.912, "stage": "failed", "attempt": 2}

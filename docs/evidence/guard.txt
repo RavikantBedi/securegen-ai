@@ -1,0 +1,6 @@
+  File "<string>", line 1, in <module>
+  File "/app/backend/db.py", line 43, in <module>
+    require_schema(startup)
+  File "/app/backend/db.py", line 26, in require_schema
+    raise RuntimeError("Credit triggers missing. Apply SecureGen schema v2.")
+RuntimeError: Credit triggers missing. Apply SecureGen schema v2.

@@ -1,0 +1,5 @@
+# MODEL LIMITATIONS
+
+The reported GGUF Q4_K_M format, 8192 context and four parallel slots are operator observations. The OpenAI-compatible probe establishes the model identifier and inference responses, not GPU headroom, quantization or full context. Keep concurrency at one. Review every generated claim. Prompt instructions and schema validation cannot guarantee factual correctness. Three scenes, silent H.264, 15 or 30 seconds, English, Hindi and Hinglish selectable. Mixed-script glyph coverage not verified. No public endpoint or remote worker provisioned.
+
+The [first notebook review](../docs/evidence/ai-review-first.png) inferred durability and page details that cannot be confirmed from the synthetic cover alone. Reject unsupported suggestions in the editor. Only the final scene headlines and photo are rendered. Automation verifies mechanics using fictional content and does not approve public marketing claims. [Resource observations](../docs/evidence/ai-samples.csv) include one sample of 3,904 MiB used of 4,096 MiB on the host GPU. This includes other applications.

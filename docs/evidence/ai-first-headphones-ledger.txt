@@ -1,0 +1,5 @@
+ mode | status | attempts |      changes      | billed 
+------+--------+----------+-------------------+--------
+ ai   | failed |        2 | {reserve,release} |      0
+(1 row)
+

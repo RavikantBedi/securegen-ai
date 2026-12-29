@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1010" viewBox="0 0 1520 1010" role="img" aria-labelledby="title desc">
+<title id="title">SecureGen AI · Security controls and retest evidence</title><desc id="desc">Checks used fictional accounts on the local application. Results describe the tested paths. Remaining risks appear below the evidence table.</desc>
+<defs>
+<style>text{font-family:"Segoe UI",Arial,sans-serif}.k{font-size:15px;font-weight:700;letter-spacing:1.4px}.h{font-size:23px;font-weight:700}.b{font-size:18px}.p{font-size:16px}.main{font-size:39px;font-weight:700;letter-spacing:-0.7px}.m{font-family:Consolas,monospace;font-size:16px}</style>
+<marker id="head0" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L12 6 L0 12Z" fill="#146b57"/></marker><marker id="head1" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L12 6 L0 12Z" fill="#235778"/></marker><marker id="head2" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L12 6 L0 12Z" fill="#9a4225"/></marker>
+</defs>
+<rect x="0" y="0" width="1520" height="1010" rx="0" fill="#f6f9f7" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="1520" height="154" rx="0" fill="#113d35" stroke="none" stroke-width="1.5"/>
+<text x="52" y="37" class="k" fill="#c8fb8d" text-anchor="start">SECUREGEN AI     /     ENGINEERING REVIEW</text>
+<text x="1468" y="37" class="k" fill="#c8fb8d" text-anchor="end">LOCAL ASSESSMENT     /     03   OF   03</text>
+<text x="50" y="88" class="main" fill="#fff" text-anchor="start">Security controls and retest evidence</text>
+<text x="52" y="126" class="b" fill="#d0e5dd" text-anchor="start">Checks used fictional accounts on the local application. Results describe the tested paths. Remaining risks appear below the evidence table.</text>
+<rect x="52" y="183" width="1416" height="56" rx="12" fill="#113d35" stroke="none" stroke-width="1.5"/>
+<text x="73" y="218" class="k" fill="#c8fb8d" text-anchor="start">ASSET AND THREAT</text>
+<text x="380" y="218" class="k" fill="#c8fb8d" text-anchor="start">OBSERVED CONDITION</text>
+<text x="753" y="218" class="k" fill="#c8fb8d" text-anchor="start">CONTROL AND RETEST</text>
+<text x="1130" y="218" class="k" fill="#c8fb8d" text-anchor="start">LOCAL EVIDENCE</text>
+<rect x="52" y="239" width="1416" height="84" rx="0" fill="#fff" stroke="none" stroke-width="1.5"/>
+<rect x="52" y="239" width="6" height="84" rx="0" fill="#146b57" stroke="none" stroke-width="1.5"/>
+<text x="73" y="273" class="h" fill="#163a34" text-anchor="start">SQL permissions</text>
+<text x="73" y="301" class="p" fill="#435e59" text-anchor="start">Account or balance edits</text>
+<text x="380" y="273" class="b" fill="#435e59" text-anchor="start">Application role could edit email</text>
+<text x="380" y="301" class="b" fill="#435e59" text-anchor="start">and insert directly into the ledger.</text>
+<text x="753" y="273" class="b" fill="#163a34" text-anchor="start">Both privileges revoked in v2.</text>
+<text x="753" y="301" class="b" fill="#163a34" text-anchor="start">Rechecked on the migrated DB.</text>
+<text x="1130" y="273" class="m" fill="#235778" text-anchor="start">privileges-before.txt</text>
+<text x="1130" y="301" class="m" fill="#235778" text-anchor="start">privileges-after.txt</text>
+<path d="M52 323H1468" fill="none" stroke="#b8d3c9" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="52" y="323" width="1416" height="84" rx="0" fill="#ebf5f0" stroke="none" stroke-width="1.5"/>
+<rect x="52" y="323" width="6" height="84" rx="0" fill="#146b57" stroke="none" stroke-width="1.5"/>
+<text x="73" y="357" class="h" fill="#163a34" text-anchor="start">Model diagnostics</text>
+<text x="73" y="385" class="p" fill="#435e59" text-anchor="start">Unintended redirect</text>
+<text x="380" y="357" class="b" fill="#435e59" text-anchor="start">The local utility followed a 302</text>
+<text x="380" y="385" class="b" fill="#435e59" text-anchor="start">to a second path in the test.</text>
+<text x="753" y="357" class="b" fill="#163a34" text-anchor="start">Redirects disabled. The retest</text>
+<text x="753" y="385" class="b" fill="#163a34" text-anchor="start">observed only /v1/models.</text>
+<text x="1130" y="357" class="m" fill="#235778" text-anchor="start">ai-probe-before.jsonl</text>
+<text x="1130" y="385" class="m" fill="#235778" text-anchor="start">ai-probe-after.jsonl</text>
+<path d="M52 407H1468" fill="none" stroke="#b8d3c9" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="52" y="407" width="1416" height="84" rx="0" fill="#fff" stroke="none" stroke-width="1.5"/>
+<rect x="52" y="407" width="6" height="84" rx="0" fill="#146b57" stroke="none" stroke-width="1.5"/>
+<text x="73" y="441" class="h" fill="#163a34" text-anchor="start">Ad headlines</text>
+<text x="73" y="469" class="p" fill="#435e59" text-anchor="start">Invalid render input</text>
+<text x="380" y="441" class="b" fill="#435e59" text-anchor="start">Schema allowed 240 characters</text>
+<text x="380" y="469" class="b" fill="#435e59" text-anchor="start">despite a 50-character limit.</text>
+<text x="753" y="441" class="b" fill="#163a34" text-anchor="start">Validator now caps at 50.</text>
+<text x="753" y="469" class="b" fill="#163a34" text-anchor="start">A 51-character input was rejected.</text>
+<text x="1130" y="441" class="m" fill="#235778" text-anchor="start">ai-headline-before.jsonl</text>
+<text x="1130" y="469" class="m" fill="#235778" text-anchor="start">ai-headline-after.jsonl</text>
+<path d="M52 491H1468" fill="none" stroke="#b8d3c9" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="52" y="491" width="1416" height="84" rx="0" fill="#ebf5f0" stroke="none" stroke-width="1.5"/>
+<rect x="52" y="491" width="6" height="84" rx="0" fill="#235778" stroke="none" stroke-width="1.5"/>
+<text x="73" y="525" class="h" fill="#163a34" text-anchor="start">Private records</text>
+<text x="73" y="553" class="p" fill="#435e59" text-anchor="start">Cross-account access</text>
+<text x="380" y="525" class="b" fill="#435e59" text-anchor="start">A second signed-in user asked</text>
+<text x="380" y="553" class="b" fill="#435e59" text-anchor="start">for another account’s job.</text>
+<text x="753" y="525" class="b" fill="#163a34" text-anchor="start">Owner check returned 404.</text>
+<text x="753" y="553" class="b" fill="#163a34" text-anchor="start">Admin request returned 403.</text>
+<text x="1130" y="525" class="m" fill="#235778" text-anchor="start">browser/journey.json</text>
+<text x="1130" y="553" class="m" fill="#235778" text-anchor="start">browser/network.json</text>
+<path d="M52 575H1468" fill="none" stroke="#b8d3c9" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="52" y="575" width="1416" height="84" rx="0" fill="#fff" stroke="none" stroke-width="1.5"/>
+<rect x="52" y="575" width="6" height="84" rx="0" fill="#235778" stroke="none" stroke-width="1.5"/>
+<text x="73" y="609" class="h" fill="#163a34" text-anchor="start">History and pages</text>
+<text x="73" y="637" class="p" fill="#435e59" text-anchor="start">Automated copying</text>
+<text x="380" y="609" class="b" fill="#435e59" text-anchor="start">Repeated page and history reads</text>
+<text x="380" y="637" class="b" fill="#435e59" text-anchor="start">tested burst and account limits.</text>
+<text x="753" y="609" class="b" fill="#163a34" text-anchor="start">Four 429s on each path. History</text>
+<text x="753" y="637" class="b" fill="#163a34" text-anchor="start">challenge granted one extra read.</text>
+<text x="1130" y="609" class="m" fill="#235778" text-anchor="start">controls.json</text>
+<text x="1130" y="637" class="m" fill="#235778" text-anchor="start">security-alerts.png</text>
+<path d="M52 659H1468" fill="none" stroke="#b8d3c9" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="52" y="659" width="1416" height="84" rx="0" fill="#ebf5f0" stroke="none" stroke-width="1.5"/>
+<rect x="52" y="659" width="6" height="84" rx="0" fill="#235778" stroke="none" stroke-width="1.5"/>
+<text x="73" y="693" class="h" fill="#163a34" text-anchor="start">Generation path</text>
+<text x="73" y="721" class="p" fill="#435e59" text-anchor="start">Bad frontend release</text>
+<text x="380" y="693" class="b" fill="#435e59" text-anchor="start">The probe alone was directed to</text>
+<text x="380" y="721" class="b" fill="#435e59" text-anchor="start">localhost while the API was ready.</text>
+<text x="753" y="693" class="b" fill="#163a34" text-anchor="start">Alert fired after 40.12 seconds.</text>
+<text x="753" y="721" class="b" fill="#163a34" text-anchor="start">Recovery confirmed at 65.39 s.</text>
+<text x="1130" y="693" class="m" fill="#235778" text-anchor="start">drill.json</text>
+<text x="1130" y="721" class="m" fill="#235778" text-anchor="start">firing.png  ·  resolved.png</text>
+<path d="M52 743H1468" fill="none" stroke="#b8d3c9" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="52" y="743" width="1416" height="84" rx="0" fill="#fff" stroke="none" stroke-width="1.5"/>
+<rect x="52" y="743" width="6" height="84" rx="0" fill="#235778" stroke="none" stroke-width="1.5"/>
+<text x="73" y="777" class="h" fill="#163a34" text-anchor="start">Credit reservations</text>
+<text x="73" y="805" class="p" fill="#435e59" text-anchor="start">Charging failed jobs</text>
+<text x="380" y="777" class="b" fill="#435e59" text-anchor="start">The AI worker could not reach</text>
+<text x="380" y="805" class="b" fill="#435e59" text-anchor="start">its configured test endpoint.</text>
+<text x="753" y="777" class="b" fill="#163a34" text-anchor="start">Two attempts ended in failure.</text>
+<text x="753" y="805" class="b" fill="#163a34" text-anchor="start">Ten available, zero consumed.</text>
+<text x="1130" y="777" class="m" fill="#235778" text-anchor="start">ai-offline.jsonl</text>
+<text x="1130" y="805" class="m" fill="#235778" text-anchor="start">ai-restored.jsonl</text>
+<path d="M52 827H1468" fill="none" stroke="#b8d3c9" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="52" y="851" width="1416" height="81" rx="12" fill="#fae9de" stroke="none" stroke-width="1.5"/>
+<text x="74" y="883" class="k" fill="#9a4225" text-anchor="start">OPEN RISKS</text>
+<text x="234" y="882" class="b" fill="#163a34" text-anchor="start">Rate limits can affect shared IPs. Arithmetic checks slow simple automation. Authorized users can still copy visible data.</text>
+<text x="234" y="909" class="b" fill="#163a34" text-anchor="start">The shared SQL role and scanner findings require separate review before public deployment. See docs/review.md.</text>
+<path d="M52 956H1468" fill="none" stroke="#b8d3c9" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="52" y="986" class="k" fill="#146b57" text-anchor="start">SECUREGEN AI     /     SYNTHETIC DATA ONLY</text>
+<text x="1468" y="986" class="p" fill="#435e59" text-anchor="end">Evidence paths are relative to docs/evidence/</text>
+</svg>

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1010" viewBox="0 0 1520 1010" role="img" aria-labelledby="title desc">
+<title id="title">SecureGen AI · Trust boundaries and private data</title><desc id="desc">All published ports bind to 127.0.0.1. This assessment runs on one trusted Docker host. Public access would require a separately verified TLS deployment.</desc>
+<defs>
+<style>text{font-family:"Segoe UI",Arial,sans-serif}.k{font-size:15px;font-weight:700;letter-spacing:1.4px}.h{font-size:23px;font-weight:700}.b{font-size:18px}.p{font-size:16px}.main{font-size:39px;font-weight:700;letter-spacing:-0.7px}.m{font-family:Consolas,monospace;font-size:16px}</style>
+<marker id="head0" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L12 6 L0 12Z" fill="#146b57"/></marker><marker id="head1" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L12 6 L0 12Z" fill="#235778"/></marker><marker id="head2" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L12 6 L0 12Z" fill="#9a4225"/></marker>
+</defs>
+<rect x="0" y="0" width="1520" height="1010" rx="0" fill="#f6f9f7" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="1520" height="154" rx="0" fill="#113d35" stroke="none" stroke-width="1.5"/>
+<text x="52" y="37" class="k" fill="#c8fb8d" text-anchor="start">SECUREGEN AI     /     ENGINEERING REVIEW</text>
+<text x="1468" y="37" class="k" fill="#c8fb8d" text-anchor="end">LOCAL ASSESSMENT     /     02   OF   03</text>
+<text x="50" y="88" class="main" fill="#fff" text-anchor="start">Trust boundaries and private data</text>
+<text x="52" y="126" class="b" fill="#d0e5dd" text-anchor="start">All published ports bind to 127.0.0.1. This assessment runs on one trusted Docker host. Public access would require a separately verified TLS deployment.</text>
+<text x="52" y="194" class="k" fill="#9a4225" text-anchor="start">BROWSER AND HOST</text>
+<text x="418" y="194" class="k" fill="#146b57" text-anchor="start">APPLICATION BOUNDARY    /    COMPOSE PRIVATE NETWORK</text>
+<text x="1120" y="194" class="k" fill="#235778" text-anchor="start">DATA AND MODEL BOUNDARY</text>
+<path d="M382 172V743 M1084 172V743" fill="none" stroke="#b8d3c9" stroke-width="1.5" stroke-dasharray="7 6"/>
+<g>
+<rect x="52" y="218" width="293" height="190" rx="15" fill="#fae9de" stroke="none" stroke-width="1.5"/>
+<text x="72" y="248" class="k" fill="#9a4225" text-anchor="start">UNTRUSTED INPUT</text>
+<text x="72" y="282" class="h" fill="#163a34" text-anchor="start">Browser</text>
+<text x="72" y="314" class="b" fill="#435e59" text-anchor="start">Anyone can inspect the</text>
+<text x="72" y="339" class="b" fill="#435e59" text-anchor="start">HTML, JS, routes and their</text>
+<text x="72" y="364" class="b" fill="#435e59" text-anchor="start">own requests. Uploaded</text>
+<text x="72" y="389" class="b" fill="#435e59" text-anchor="start">images are untrusted.</text>
+</g>
+<g>
+<rect x="418" y="218" width="628" height="190" rx="15" fill="#fff" stroke="#b8d3c9" stroke-width="1.5"/>
+<text x="438" y="248" class="k" fill="#146b57" text-anchor="start">01    /    INGRESS</text>
+<text x="438" y="282" class="h" fill="#163a34" text-anchor="start">NGINX   ·   HTTP on loopback</text>
+<text x="438" y="314" class="b" fill="#435e59" text-anchor="start">Serve the studio and proxy same-origin API requests.</text>
+<text x="438" y="339" class="b" fill="#435e59" text-anchor="start">Restrict methods, request sizes, paths and rates per IP.</text>
+<text x="438" y="364" class="b" fill="#435e59" text-anchor="start">CSP limits scripts and network destinations to this origin.</text>
+<text x="438" y="389" class="b" fill="#435e59" text-anchor="start">Only health and API routes reach FastAPI.</text>
+</g>
+<path d="M346 312H416" fill="none" stroke="#146b57" stroke-width="3" stroke-linejoin="round" marker-end="url(#head0)"  />
+<g>
+<rect x="418" y="467" width="628" height="258" rx="15" fill="#fff" stroke="#b8d3c9" stroke-width="1.5"/>
+<text x="438" y="497" class="k" fill="#146b57" text-anchor="start">02    /    AUTHENTICATION AND AUTHORIZATION</text>
+<text x="438" y="531" class="h" fill="#163a34" text-anchor="start">FastAPI   ·   protected routes</text>
+<text x="438" y="563" class="b" fill="#435e59" text-anchor="start">Argon2id password hashes and 8-hour opaque sessions.</text>
+<text x="438" y="588" class="b" fill="#435e59" text-anchor="start">HttpOnly, SameSite=Strict cookies and POST origin checks.</text>
+<text x="438" y="613" class="b" fill="#435e59" text-anchor="start">Derive the owner from the session before fetching a job.</text>
+</g>
+<rect x="438" y="635" width="274" height="68" rx="10" fill="#ebf5f0" stroke="none" stroke-width="1.5"/>
+<rect x="731" y="635" width="294" height="68" rx="10" fill="#ebf5f0" stroke="none" stroke-width="1.5"/>
+<text x="454" y="660" class="k" fill="#146b57" text-anchor="start">MEMBER</text>
+<text x="454" y="686" class="p" fill="#163a34" text-anchor="start">Own jobs, media and ledger</text>
+<text x="747" y="660" class="k" fill="#146b57" text-anchor="start">ADMINISTRATOR</text>
+<text x="747" y="686" class="p" fill="#163a34" text-anchor="start">Server-checked operations view</text>
+<path d="M732 409V465" fill="none" stroke="#146b57" stroke-width="3" stroke-linejoin="round" marker-end="url(#head0)"  />
+<text x="749" y="444" class="p" fill="#146b57" text-anchor="start">Session cookie and JSON</text>
+<g>
+<rect x="52" y="467" width="293" height="258" rx="15" fill="#113d35" stroke="none" stroke-width="1.5"/>
+<text x="72" y="497" class="k" fill="#c8fb8d" text-anchor="start">LOCAL OPERATORS</text>
+<text x="72" y="531" class="h" fill="#fff" text-anchor="start">Secrets and roles</text>
+<text x="72" y="563" class="b" fill="#fff" text-anchor="start">Compose reads local</text>
+<text x="72" y="588" class="b" fill="#fff" text-anchor="start">environment values.</text>
+<text x="72" y="613" class="b" fill="#fff" text-anchor="start">Only the migration task</text>
+<text x="72" y="638" class="b" fill="#fff" text-anchor="start">gets the owner DB URL.</text>
+<text x="72" y="663" class="b" fill="#fff" text-anchor="start">An operator promotes</text>
+<text x="72" y="688" class="b" fill="#fff" text-anchor="start">an existing account and</text>
+<text x="72" y="713" class="b" fill="#fff" text-anchor="start">revokes its sessions.</text>
+</g>
+<g>
+<rect x="1120" y="218" width="348" height="190" rx="15" fill="#e8f1fa" stroke="none" stroke-width="1.5"/>
+<text x="1140" y="248" class="k" fill="#235778" text-anchor="start">03    /    POSTGRESQL</text>
+<text x="1140" y="282" class="h" fill="#163a34" text-anchor="start">Private storage</text>
+<text x="1140" y="314" class="b" fill="#435e59" text-anchor="start">Session digests, job records,</text>
+<text x="1140" y="339" class="b" fill="#435e59" text-anchor="start">image and MP4 bytes. Triggers</text>
+<text x="1140" y="364" class="b" fill="#435e59" text-anchor="start">enforce ledger settlement.</text>
+<text x="1140" y="389" class="b" fill="#435e59" text-anchor="start">No public media URLs.</text>
+</g>
+<g>
+<rect x="1120" y="467" width="348" height="258" rx="15" fill="#e8f1fa" stroke="none" stroke-width="1.5"/>
+<text x="1140" y="497" class="k" fill="#235778" text-anchor="start">04    /    JOB EXECUTION</text>
+<text x="1140" y="531" class="h" fill="#163a34" text-anchor="start">Redis and workers</text>
+<text x="1140" y="563" class="b" fill="#435e59" text-anchor="start">Password-protected queues</text>
+<text x="1140" y="588" class="b" fill="#435e59" text-anchor="start">carry IDs. Workers read SQL.</text>
+<text x="1140" y="613" class="b" fill="#435e59" text-anchor="start">Only the AI worker receives</text>
+<text x="1140" y="638" class="b" fill="#435e59" text-anchor="start">the model credential.</text>
+</g>
+<rect x="1140" y="659" width="308" height="46" rx="10" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="1294" y="688" class="p" fill="#235778" text-anchor="middle">Host LM Studio   ·   private HTTP</text>
+<path d="M1047 538H1102V313H1118" fill="none" stroke="#146b57" stroke-width="3" stroke-linejoin="round" marker-end="url(#head0)" marker-start="url(#head0)" />
+<path d="M1047 582H1118" fill="none" stroke="#146b57" stroke-width="3" stroke-linejoin="round" marker-end="url(#head0)" marker-start="url(#head0)" />
+<path d="M1294 409V465" fill="none" stroke="#235778" stroke-width="3" stroke-linejoin="round" marker-end="url(#head1)" marker-start="url(#head1)" />
+<path d="M1294 641V658" fill="none" stroke="#9a4225" stroke-width="3" stroke-linejoin="round" marker-end="url(#head2)"/>
+<rect x="52" y="765" width="1416" height="167" rx="16" fill="#113d35" stroke="none" stroke-width="1.5"/>
+<text x="75" y="799" class="k" fill="#c8fb8d" text-anchor="start">AUDIT AND MONITORING</text>
+<text x="75" y="835" class="b" fill="#fff" text-anchor="start">Job and request IDs correlate structured logs. Security events</text>
+<text x="75" y="863" class="b" fill="#fff" text-anchor="start">and aggregate metrics feed local alerts. Prometheus and</text>
+<text x="75" y="891" class="b" fill="#fff" text-anchor="start">Alertmanager rely on loopback access. Grafana requires login.</text>
+<path d="M734 787V910" fill="none" stroke="#4e786d" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="764" y="799" class="k" fill="#c8fb8d" text-anchor="start">RESIDUAL TRUST</text>
+<text x="764" y="835" class="b" fill="#fff" text-anchor="start">The API, workers and reconciler share one SQL role. Owner</text>
+<text x="764" y="863" class="b" fill="#fff" text-anchor="start">checks happen in the application. PostgreSQL has no per-user</text>
+<text x="764" y="891" class="b" fill="#fff" text-anchor="start">row policies. Docker administrators can inspect runtime secrets.</text>
+<path d="M52 956H1468" fill="none" stroke="#b8d3c9" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="52" y="986" class="k" fill="#146b57" text-anchor="start">SECUREGEN AI     /     SYNTHETIC DATA ONLY</text>
+<text x="1468" y="986" class="p" fill="#435e59" text-anchor="end">infra/edge.conf    /    backend/main.py    /    backend/schema.sql</text>
+</svg>

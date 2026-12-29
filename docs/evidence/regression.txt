@@ -1,0 +1,15 @@
+backend/test_core.py::test_invalid_input[change0] PASSED
+backend/test_core.py::test_invalid_input[change1] PASSED
+backend/test_core.py::test_invalid_input[change2] PASSED
+backend/test_core.py::test_invalid_input[change3] PASSED
+backend/test_core.py::test_privileges PASSED
+PASSED
+PASSED
+PASSED
+PASSED
+PASSED
+PASSED
+======================== 11 passed, 1 warning in 3.64s =========================
+2026-12-29 11:47:56.250187+00:00 {'queued': 11, 'processing': 0, 'retrying': 0, 'failed': 0, 'succeeded': 0, 'review': 0} Redis 11 mismatches 0
+2026-12-29 11:48:29.856697+00:00 {'queued': 0, 'processing': 0, 'retrying': 0, 'failed': 0, 'succeeded': 11, 'review': 0} Redis 0 mismatches 0
+Processing durations in seconds [30.044815, 30.018829, 30.045043, 30.026649, 30.018297, 30.049497, 30.021801, 30.020151, 30.03295, 30.020301, 30.039808]

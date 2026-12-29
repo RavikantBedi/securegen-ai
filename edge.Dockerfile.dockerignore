@@ -1,0 +1,6 @@
+**
+!frontend/
+!frontend/**
+!infra/
+!infra/edge.conf
+!infra/nginx.conf

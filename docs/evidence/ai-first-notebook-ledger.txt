@@ -1,0 +1,5 @@
+ mode |  status   | attempts |      changes      | billed 
+------+-----------+----------+-------------------+--------
+ ai   | succeeded |        2 | {reserve,consume} |      1
+(1 row)
+

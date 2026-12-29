@@ -1,0 +1,7 @@
+{"at": "2026-12-29T11:49:11.041193+00:00", "elapsed": 0.156, "job": "68e39ab1-1fc5-404f-ba06-7cd92d81c019", "status": 202, "browser": "159.0.8154.113"}
+{"at": "2026-12-29T11:52:54.477127+00:00", "elapsed": 223.594, "stage": "review"}
+{"at": "2026-12-29T11:52:54.867945+00:00", "elapsed": 223.984, "stage": "approved"}
+{"at": "2026-12-29T11:54:00.252763+00:00", "elapsed": 289.375, "stage": "succeeded"}
+{"at": "2026-12-29T11:54:01.780097+00:00", "elapsed": 290.906, "elapsedVideo": 1.1123, "width": 1280, "height": 720, "duration": 15}
+{"at": "2026-12-29T11:54:03.651353+00:00", "elapsed": 292.766, "downloadBytes": 61537, "otherUserStatus": 404}
+{"at": "2026-12-29T11:54:03.726153+00:00", "elapsed": 292.844, "consumed": 1, "available": 9, "reserved": 0}

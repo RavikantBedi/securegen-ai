@@ -1,0 +1,3 @@
+{"codec": "h264", "duration": "15.000000", "size": [720, 720], "bytes": 59428, "elapsed": 5.532}
+{"codec": "h264", "duration": "15.000000", "size": [1280, 720], "bytes": 72695, "elapsed": 8.796}
+{"codec": "h264", "duration": "15.000000", "size": [720, 1280], "bytes": 88419, "elapsed": 7.61}

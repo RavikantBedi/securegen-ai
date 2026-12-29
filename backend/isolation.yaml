@@ -1,0 +1,43 @@
+# Disposable containers. Run through python -m backend.verify.
+x-check: &app
+  image: securegen-app:${VERSION:-dev}
+  volumes: ["./:/app/backend:ro"]
+  environment:
+    DATABASE_URL: postgresql://securegen_app:${CHECK_APP:?}@db/securegen
+    REDIS_URL: redis://:${CHECK_QUEUE:?}@redis:6379/0
+    WORKER_CONCURRENCY: "12"
+    APP_ENV: assessment
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: securegen
+      POSTGRES_PASSWORD: ${CHECK_DATABASE:?}
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "securegen"]
+      interval: 2s
+      retries: 20
+  redis:
+    image: redis:7.4-alpine
+    environment:
+      REDISCLI_AUTH: ${CHECK_QUEUE:?}
+    command: [sh, -c, 'exec redis-server --requirepass "$$REDISCLI_AUTH"']
+    tmpfs: [/data]
+  migrate:
+    <<: *app
+    environment:
+      ADMIN_DATABASE_URL: postgresql://postgres:${CHECK_DATABASE:?}@db/securegen
+      APP_PASSWORD: ${CHECK_APP:?}
+    command: python -m backend.migrate
+  test:
+    <<: *app
+    command: python -m pytest -p no:cacheprovider -vs --tb=short backend/test_core.py
+  worker:
+    <<: *app
+    command: python -m backend.worker
+  reconcile:
+    <<: *app
+    command: python -m backend.reconcile
+networks:
+  default: {internal: true}

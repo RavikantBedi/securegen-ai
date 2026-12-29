@@ -1,0 +1,4 @@
+Pillow>=11
+pydantic>=2.10
+httpx
+prometheus-client

@@ -1,0 +1,22 @@
+[
+  {
+    "utc": "2026-12-29T04:48:14.165184+00:00",
+    "elapsed": 0.0,
+    "event": "Probe-only localhost destination enabled"
+  },
+  {
+    "utc": "2026-12-29T04:48:54.283970+00:00",
+    "elapsed": 40.12,
+    "event": "Alertmanager firing while API ready"
+  },
+  {
+    "utc": "2026-12-29T04:48:59.406682+00:00",
+    "elapsed": 45.25,
+    "event": "Restored"
+  },
+  {
+    "utc": "2026-12-29T04:49:19.557475+00:00",
+    "elapsed": 65.39,
+    "event": "Browser healthy and Alertmanager resolved"
+  }
+]

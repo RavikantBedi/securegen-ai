@@ -1,0 +1,2 @@
+{"maxLength": 50, "minLength": 1, "pattern": "^[^<>\\x00-\\x1f]+$", "title": "Headline", "type": "string"}
+{"rejected": true}

@@ -1,0 +1,3 @@
+# AI INTEGRATION STATUS
+
+VERIFIED_LOCAL for text and multimodal inference, validated product analysis, script, storyboard, approval, separate simulation delay, video encoding, owner playback and download in Chrome, second-user rejection, a single settlement per success and reservation release after an outage. No external deployment. Worker telemetry uses a dedicated registry following a duplicate API gauge discovery. See [AI evidence](../docs/ai.md) and the [timing query](../docs/evidence/ai-timing.sql). The first headphones run failed and released the credit. A new submission passed. Revised cooldown handling has a separate unit test.

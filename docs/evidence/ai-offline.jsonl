@@ -1,0 +1,7 @@
+{"product": "Coffee mug", "at": "2026-12-29T04:55:44.193691+00:00", "elapsed": 0.083, "status": "accepted", "job": "6d5320b7-5bbc-44a3-b89f-aefb53d3264f"}
+{"product": "Coffee mug", "at": "2026-12-29T04:55:44.199566+00:00", "elapsed": 0.089, "stage": "queued", "attempt": 0}
+{"product": "Coffee mug", "at": "2026-12-29T04:55:46.206730+00:00", "elapsed": 2.096, "stage": "ANALYZING_PRODUCT", "attempt": 1}
+{"product": "Coffee mug", "at": "2026-12-29T04:55:48.213797+00:00", "elapsed": 4.103, "stage": "retrying", "attempt": 1}
+{"product": "Coffee mug", "at": "2026-12-29T04:55:50.223410+00:00", "elapsed": 6.113, "stage": "failed", "attempt": 2}
+{"product": "Coffee mug", "at": "2026-12-29T04:55:50.252386+00:00", "elapsed": 6.142, "ledger": ["release", "reserve"], "available": 10, "consumed": 0, "reserved": 0}
+{"product": "Coffee mug", "at": "2026-12-29T04:55:50.268040+00:00", "elapsed": 6.157, "metrics": ["ai_available 0.0", "ai_inferences_total{result=\"success\"} 0.0", "ai_inferences_total{result=\"timeout\"} 0.0", "ai_inferences_total{result=\"invalid\"} 0.0", "ai_inferences_total{result=\"error\"} 3.0", "ai_tokens_total 0.0", "ai_latency_seconds_sum 0.0026439899997967586", "render_seconds_sum 0.0", "render_failures_total 0.0"]}
