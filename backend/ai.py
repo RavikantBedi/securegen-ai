@@ -374,12 +374,16 @@ def frame(scene, index, image, size):
     raise ValueError("Use a shorter headline")
 
 
-def inspect_video(path: Path, expected_size, seconds):
+def inspect_video(path: Path, expected_size, seconds, *, expected_frames=None):
+    # An MP4 header may report the right duration even with missing payload.
+    # Require every template frame to decode before the worker can settle.
+    decode = ["-threads", "2", "-count_frames"] if expected_frames is not None else []
     result = subprocess.run(
         [
             "ffprobe",
             "-v",
             "error",
+            *decode,
             "-show_streams",
             "-show_format",
             "-of",
@@ -388,10 +392,16 @@ def inspect_video(path: Path, expected_size, seconds):
         ],
         capture_output=True,
         check=True,
-        timeout=10,
+        timeout=30 if decode else 10,
     )
     probe = json.loads(result.stdout)
     stream = probe["streams"][0]
+    if decode and (
+        result.stderr
+        or len(probe["streams"]) != 1
+        or stream.get("nb_read_frames") != str(expected_frames)
+    ):
+        raise ValueError("Incomplete video")
     if (
         (stream["width"], stream["height"]) != expected_size
         or stream["codec_name"] != "h264"

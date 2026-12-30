@@ -117,6 +117,153 @@
       }
     },
     {
+      "id": 19,
+      "title": "Template renderer",
+      "description": "Redis heartbeat, renewed every five seconds. A healthy worker can still be busy. Check the oldest order.",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "targets": [
+        {
+          "expr": "sg_worker_up{mode=\"template\"}",
+          "refId": "A",
+          "legendFormat": "Renderer",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 6,
+        "h": 7
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "1": {
+                  "text": "Online",
+                  "color": "green"
+                },
+                "0": {
+                  "text": "Offline",
+                  "color": "red"
+                }
+              }
+            }
+          ],
+          "noValue": "Unknown"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 20,
+      "title": "Template backlog",
+      "description": "Pending includes work in progress and delayed retries. Redis only counts ready deliveries.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "targets": [
+        {
+          "expr": "sg_template_pending",
+          "refId": "A",
+          "legendFormat": "Pending in PostgreSQL"
+        },
+        {
+          "expr": "sg_queue_depth{mode=\"template\"}",
+          "refId": "B",
+          "legendFormat": "Redis ready"
+        }
+      ],
+      "gridPos": {
+        "x": 6,
+        "y": 7,
+        "w": 6,
+        "h": 7
+      },
+      "options": {
+        "legend": {
+          "showLegend": true
+        }
+      }
+    },
+    {
+      "id": 21,
+      "title": "Oldest template · seconds",
+      "description": "Age since submission of the oldest unfinished template. Page after 20 seconds above 120 seconds.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "targets": [
+        {
+          "expr": "sg_template_oldest_seconds",
+          "refId": "A",
+          "legendFormat": "Oldest order"
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 7,
+        "w": 6,
+        "h": 7
+      },
+      "options": {
+        "legend": {
+          "showLegend": false
+        }
+      }
+    },
+    {
+      "id": 22,
+      "title": "Template failures · 5 min",
+      "description": "Failed template jobs since the lowest count observed in the last five minutes. Excludes user cancellations.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "targets": [
+        {
+          "expr": "sg_template_failed - min_over_time(sg_template_failed[5m])",
+          "refId": "A",
+          "legendFormat": "Failures"
+        }
+      ],
+      "gridPos": {
+        "x": 18,
+        "y": 7,
+        "w": 6,
+        "h": 7
+      },
+      "options": {
+        "legend": {
+          "showLegend": false
+        }
+      }
+    },
+    {
       "id": 5,
       "title": "Redis waiting",
       "type": "timeseries",
@@ -133,7 +280,7 @@
       ],
       "gridPos": {
         "x": 0,
-        "y": 7,
+        "y": 14,
         "w": 6,
         "h": 7
       },
@@ -160,7 +307,7 @@
       ],
       "gridPos": {
         "x": 6,
-        "y": 7,
+        "y": 14,
         "w": 6,
         "h": 7
       },
@@ -180,14 +327,14 @@
       },
       "targets": [
         {
-          "expr": "clamp_min(delta(sg_jobs{status=\"failed\"}[2m]),0)/2",
+          "expr": "clamp_min(delta(studio:failures[2m]),0)/2",
           "refId": "A",
           "legendFormat": "Failures / minute"
         }
       ],
       "gridPos": {
         "x": 12,
-        "y": 7,
+        "y": 14,
         "w": 6,
         "h": 7
       },
@@ -214,7 +361,7 @@
       ],
       "gridPos": {
         "x": 18,
-        "y": 7,
+        "y": 14,
         "w": 6,
         "h": 7
       },
@@ -241,7 +388,7 @@
       ],
       "gridPos": {
         "x": 0,
-        "y": 14,
+        "y": 21,
         "w": 6,
         "h": 7
       },
@@ -268,7 +415,7 @@
       ],
       "gridPos": {
         "x": 6,
-        "y": 14,
+        "y": 21,
         "w": 6,
         "h": 7
       },
@@ -295,7 +442,7 @@
       ],
       "gridPos": {
         "x": 12,
-        "y": 14,
+        "y": 21,
         "w": 6,
         "h": 7
       },
@@ -322,7 +469,7 @@
       ],
       "gridPos": {
         "x": 18,
-        "y": 14,
+        "y": 21,
         "w": 6,
         "h": 7
       },
@@ -349,7 +496,7 @@
       ],
       "gridPos": {
         "x": 0,
-        "y": 21,
+        "y": 28,
         "w": 6,
         "h": 7
       },
@@ -376,7 +523,7 @@
       ],
       "gridPos": {
         "x": 6,
-        "y": 21,
+        "y": 28,
         "w": 6,
         "h": 7
       },
@@ -403,7 +550,7 @@
       ],
       "gridPos": {
         "x": 12,
-        "y": 21,
+        "y": 28,
         "w": 6,
         "h": 7
       },
@@ -415,7 +562,7 @@
     },
     {
       "id": 16,
-      "title": "Render mean · seconds",
+      "title": "AI render mean · seconds",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -430,7 +577,7 @@
       ],
       "gridPos": {
         "x": 18,
-        "y": 21,
+        "y": 28,
         "w": 6,
         "h": 7
       },
@@ -457,7 +604,7 @@
       ],
       "gridPos": {
         "x": 0,
-        "y": 28,
+        "y": 35,
         "w": 6,
         "h": 7
       },
@@ -484,7 +631,7 @@
       ],
       "gridPos": {
         "x": 6,
-        "y": 28,
+        "y": 35,
         "w": 6,
         "h": 7
       },

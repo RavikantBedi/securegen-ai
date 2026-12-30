@@ -1,4 +1,29 @@
-# Two simulation waves and a separate local model test
+# Queue performance
+
+## Schema v3 · 30 December 2026 UTC
+
+Each burst used 50 fictional accounts. After serial registration and login, k6 submitted one simulation per account, polled its job and checked the final balance. Each run used a single worker process. Only the number of simulation threads changed between runs.
+
+| Measurement | 20 threads | 25 threads |
+|---|---:|---:|
+| Accepted / settled / failed | 50 / 50 / 0 | 50 / 50 / 0 |
+| HTTP requests including setup and polls | 1,104 | 962 |
+| HTTP errors | 0% | 0% |
+| HTTP requests per second | 8.81 | 10.14 |
+| Jobs settled per second including setup | 0.399 | 0.527 |
+| Submission p95 | 636.20 ms | 648.18 ms |
+| Completion p50 | 61.88 s | 47.66 s |
+| Completion p95 | 92.64 s | 64.22 s |
+| Peak sampled waiting jobs | 30 | 25 |
+| Raw data | [k6](../evidence/v3/wave20.json) · [SQL](../evidence/v3/wave20.csv) | [k6](../evidence/v3/wave25.json) · [SQL](../evidence/v3/wave25.csv) |
+
+The limit was worker availability. At 20 threads, 10 of 50 orders needed a third 30-second processing wave. At 25 threads, two waves were sufficient. Observed completion p95 fell by 30.7% while submission p95 rose by about 12 ms. The database samples end at 50 successes and zero failures on both runs. Timing includes client polling. Two bursts cannot establish sustained capacity, and sleeping simulation slots do not predict video encoding throughput. The default template renderer still handles one video at a time.
+
+### Reproduction conditions
+
+The [native Linux environment](../evidence/v3/README.md#environment-and-limits) reported nine logical CPUs via nproc. No per-process CPU or memory limit was set by this test. A fresh test database served both runs. Nginx, one Uvicorn process, Redis, PostgreSQL, the reconciler and one simulation worker ran on the same host. No model, video renderer, browser probe or monitoring stack participated. Other host activity was uncontrolled.
+
+Use [tests/load.js](../../tests/load.js) with k6 1.3.0. For the native local run the only script substitution was changing the Compose service origin from `http://edge:8080` to `http://127.0.0.1:8080`. The wave labels were sg20 and sg25. The worker started with `WORKER_CONCURRENCY=20`, then restarted with 25 after the first run drained. Run `k6 run --quiet -e WAVE=sg20 tests/load.js` with the matching label each time on a dedicated assessment stack. Sample the [wave-specific SQL](../../scripts/wave.ps1) every three seconds. The CSV counts PostgreSQL states, not Redis sorted-set entries. The older Compose runner below uses a different environment.
 
 ## Results · 29 December 2026 UTC
 

@@ -1,0 +1,57 @@
+{
+  "browser": "151.0.7922.34",
+  "job": "54c21b91-4853-4200-b5fa-4bcb0c0a3066",
+  "request_id": "6830e4eb3eec4cb58751137690600e8b",
+  "stages": [
+    {
+      "stage": "queued",
+      "attempt": 0,
+      "created_at": "2026-12-30T17:05:25.026729+00:00"
+    },
+    {
+      "stage": "validating_input",
+      "attempt": 1,
+      "created_at": "2026-12-30T17:05:25.165293+00:00"
+    },
+    {
+      "stage": "simulating_generation",
+      "attempt": 1,
+      "created_at": "2026-12-30T17:05:25.168802+00:00"
+    },
+    {
+      "stage": "rendering_video",
+      "attempt": 1,
+      "created_at": "2026-12-30T17:05:55.831359+00:00"
+    },
+    {
+      "stage": "succeeded",
+      "attempt": 1,
+      "created_at": "2026-12-30T17:06:06.917497+00:00"
+    }
+  ],
+  "video": [
+    1280,
+    720,
+    15
+  ],
+  "download_bytes": 503059,
+  "byte_range": 206,
+  "out_of_bounds": 416,
+  "other_account_video": 404,
+  "signed_out_video": 401,
+  "other_account_cancel": 404,
+  "cancel_after_success": 409,
+  "cancelled_order": [
+    "reserve",
+    "release"
+  ],
+  "completed_order": [
+    "reserve",
+    "consume"
+  ],
+  "final_balance": {
+    "available": 9,
+    "reserved": 0,
+    "consumed": 1
+  }
+}

@@ -8,7 +8,7 @@ create table if not exists jobs(
  id uuid primary key default gen_random_uuid(), owner uuid not null references users,
  idem uuid not null, fingerprint text not null, request_id text not null,
  title text not null, description text not null, settings jsonb not null, image bytea,
- mode text not null check(mode in ('simulation','ai')),
+ mode text not null,
  status text not null default 'queued' check(status in ('queued','processing','review','succeeded','failed','retrying')),
  stage text not null default 'queued', attempts int not null default 0 check(attempts>=0),
  tries int not null default 0, published_at timestamptz, lease timestamptz,
@@ -16,6 +16,10 @@ create table if not exists jobs(
  error text, result text, script jsonb, approved boolean not null default false,
  video bytea, fault boolean not null default false,
  unique(owner,idem),unique(owner,id), check((status in ('failed','succeeded'))=(finished_at is not null)));
+-- Replace the v2 check inside the migration transaction, preserving existing jobs.
+alter table jobs drop constraint if exists jobs_mode_check;
+alter table jobs add constraint jobs_mode_check check(mode in ('simulation','ai','template'));
+create index if not exists waiting_media on jobs(mode,created_at) where finished_at is null;
 create index if not exists by_owner on jobs(owner,created_at desc);
 create index if not exists outbox on jobs(status,published_at);
 create table if not exists ledger(
@@ -47,6 +51,9 @@ begin
  elsif new.owner<>old.owner or new.id<>old.id then
    raise exception 'Cannot change ownership';
  elsif new.status<>old.status and new.status in ('succeeded','failed') then
+   if new.status='succeeded' and new.mode <> 'simulation' and coalesce(octet_length(new.video),0)=0 then
+     raise exception 'Missing video at settlement';
+   end if;
    insert into ledger(owner,kind,job_id,amount)
    values(new.owner,case when new.status='succeeded' then 'consume' else 'release' end,new.id,1);
  end if;

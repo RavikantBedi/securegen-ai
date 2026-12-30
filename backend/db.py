@@ -22,8 +22,11 @@ def require_schema(c):
           or (t.tgrelid='public.ledger'::regclass and t.tgname='ledger_guard')
         )
         """).fetchone()
+    if not c.execute("""select 1 from pg_constraint where conrelid='public.jobs'::regclass
+        and conname='jobs_mode_check' and position('template' in pg_get_constraintdef(oid))>0""").fetchone():
+        raise RuntimeError("Apply SecureGen schema v3 before starting workers.")
     if state["guards"] != 3:
-        raise RuntimeError("Credit triggers missing. Apply SecureGen schema v2.")
+        raise RuntimeError("Credit triggers missing. Apply SecureGen schema v3.")
 
 
 pool = ConnectionPool(

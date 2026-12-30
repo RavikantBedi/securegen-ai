@@ -1,0 +1,68 @@
+# Synthetic series for the local alert evaluator. No traffic or service outages.
+rule_files: [rules.yml]
+evaluation_interval: 5s
+tests:
+  - interval: 5s
+    input_series:
+      - series: 'sg_worker_up{mode="template"}'
+        values: '1 0 0 0 0 1'
+    alert_rule_test:
+      - alertname: TemplateRendererOffline
+        eval_time: 15s
+        exp_alerts: []
+      - alertname: TemplateRendererOffline
+        eval_time: 20s
+        exp_alerts:
+          - exp_labels: {mode: template, severity: page}
+            exp_annotations: {summary: "Check renderer health, Redis and the media image"}
+      - alertname: TemplateRendererOffline
+        eval_time: 25s
+        exp_alerts: []
+  - interval: 5s
+    input_series:
+      - series: sg_template_oldest_seconds
+        values: '120 125 130 135 140 145 0'
+    alert_rule_test:
+      - alertname: TemplateDeliveryDelayed
+        eval_time: 20s
+        exp_alerts: []
+      - alertname: TemplateDeliveryDelayed
+        eval_time: 25s
+        exp_alerts:
+          - exp_labels: {severity: page}
+            exp_annotations:
+              summary: Compare pending jobs with Redis depth and inspect renderer and reconciler logs
+      - alertname: TemplateDeliveryDelayed
+        eval_time: 30s
+        exp_alerts: []
+  - interval: 5s
+    input_series:
+      - series: sg_template_failed
+        values: '12 13 13 13'
+      - series: 'sg_jobs{status="failed"}'
+        values: '12 17 17 17'
+      - series: sg_cancelled
+        values: '0 4 4 4'
+    alert_rule_test:
+      - alertname: TemplateDeliveryFailed
+        eval_time: 15s
+        exp_alerts:
+          - exp_labels: {severity: page}
+            exp_annotations:
+              summary: Check encoder errors and verify the failed job released its credit
+      - alertname: FailedJobs
+        eval_time: 15s
+        exp_alerts: []
+  - interval: 5s
+    input_series:
+      - series: 'sg_jobs{status="failed"}'
+        values: '12 16 16 16'
+      - series: sg_cancelled
+        values: '0 1 1 1'
+    alert_rule_test:
+      - alertname: FailedJobs
+        eval_time: 15s
+        exp_alerts:
+          - exp_labels: {severity: page}
+            exp_annotations:
+              summary: Inspect failed attempts and holds

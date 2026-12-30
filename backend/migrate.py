@@ -1,4 +1,4 @@
-"""Run repeatable schema v2 as the database owner."""
+"""Run repeatable schema v3 as the database owner."""
 
 import os
 from pathlib import Path
@@ -22,6 +22,6 @@ if __name__ == "__main__":
             "create table if not exists schema_versions(version integer primary key, applied timestamptz default now())"
         )
         conn.execute(
-            "insert into schema_versions(version) values(2) on conflict do nothing"
+            "insert into schema_versions(version) values(3) on conflict do nothing"
         )
-    print("Schema v2 ready")
+    print("Schema v3 ready")

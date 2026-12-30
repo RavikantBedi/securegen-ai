@@ -31,10 +31,11 @@ def login(page, email, password, register=True):
 
 def submit(page, title="Fictional journey bottle"):
     page.locator('nav a[href="#studio"]').click()
+    page.locator("[name=mode]").select_option("simulation")
     page.locator("[name=title]").fill(title)
     page.locator("[name=description]").fill("A fictional green flask for a trail walk.")
     with page.expect_response(lambda r: r.url == BASE + "/api/generate") as response:
-        page.locator("#generate button").click()
+        page.locator("#generate button[type=submit]").click()
     if response.value.status != 202:
         raise RuntimeError("submission rejected")
     job_id = response.value.json()["job_id"]

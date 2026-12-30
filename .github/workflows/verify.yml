@@ -29,10 +29,13 @@ jobs:
       - run: |
           docker compose --profile ai build
           docker run --rm securegen-media:dev python -m scripts.test_video_rendering
+          docker run --rm --network=none -e VIPS_CONCURRENCY=2 securegen-media:dev python -m scripts.test_template
           python -m backend.verify
           docker compose up -d --wait
           docker compose exec -T prometheus promtool check config /etc/prometheus/prometheus.yml
+          docker compose exec -T prometheus promtool test rules /etc/prometheus/tests.yml
           EXTENDED=1 python tests/browser.py
+          PLAYWRIGHT_CHANNEL=chrome python tests/template_browser.py
           python tests/controls.py
           docker compose logs edge | grep '"event":"edge_limit"'
           python tests/proxy.py
@@ -65,6 +68,7 @@ jobs:
           export VERSION="$GITHUB_SHA"
           python scripts/preflight.py
           docker compose build
-          bash scripts/scan.sh "$VERSION" app edge probe
+          bash scripts/scan.sh "$VERSION" app edge probe media
           docker compose up -d --no-build --wait
           python tests/browser.py
+          PLAYWRIGHT_CHANNEL=chrome python tests/template_browser.py

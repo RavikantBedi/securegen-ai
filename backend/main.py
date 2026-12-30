@@ -2,6 +2,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 import secrets
 import time
 from threading import BoundedSemaphore
@@ -50,6 +51,10 @@ stats = {
         "retries_total",
         "mismatches",
         "reservations",
+        "template_pending",
+        "template_oldest_seconds",
+        "template_failed",
+        "cancelled",
     )
 }
 
@@ -144,13 +149,31 @@ def ready():
     return live()
 
 
+def media_stats(c):
+    return one(
+        c,
+        """select
+        count(*) filter(where mode='template' and finished_at is null) template_pending,
+        coalesce(extract(epoch from now()-min(created_at) filter(where mode='template' and finished_at is null)),0)::int template_oldest_seconds,
+        count(*) filter(where mode='template' and status='failed' and stage<>'cancelled') template_failed,
+        count(*) filter(where stage='cancelled') cancelled from jobs""",
+    )
+
+
+def availability():
+    return {
+        "renderer_ok": bool(broker.exists("heartbeat:template")),
+        "reconciler_ok": bool(broker.exists("heartbeat:reconcile")),
+    }
+
+
 @app.get("/metrics")
 def metrics():
     with pool.connection() as c:
         reconciler_up.set(broker.exists("heartbeat:reconcile"))
         for k, v in counts(c).items():
             jobs.labels(k).set(v)
-        for mode in ("simulation", "ai"):
+        for mode in ("simulation", "ai", "template"):
             queue.labels(mode).set(broker.zcard("queue:" + mode))
             up.labels(mode).set(broker.exists("heartbeat:" + mode))
         stats["mismatches"].set(mismatches(c))
@@ -161,6 +184,7 @@ def metrics():
  coalesce(sum(greatest(attempts-1-approved::int,0)),0) retries_total,
  count(*) filter(where finished_at is null) reservations from jobs""",
         )
+        row.update(media_stats(c))
         for k, v in row.items():
             stats[k].set(v)
     return Response(generate_latest(), headers={"Content-Type": CONTENT_TYPE_LATEST})
@@ -183,7 +207,14 @@ class Credentials(BaseModel):
 
 
 def limit(key, n):
-    count, _ = broker.pipeline().incr(key).expire(key, 60, nx=True).execute()
+    # One atomic fixed window, including on Redis 6.2 without EXPIRE NX.
+    count = broker.eval(
+        """local n = redis.call('INCR', KEYS[1])
+           if n == 1 then redis.call('EXPIRE', KEYS[1], 60) end
+           return n""",
+        1,
+        key,
+    )
     if count > n:
         raise HTTPException(429, "Rate limit reached. Try again in a minute.")
 
@@ -287,6 +318,7 @@ def me(user=authenticated):
             ),
             "counts": counts(c, user["id"]),
             "ai_enabled": ai_enabled,
+            **availability(),
         }
 
 
@@ -308,7 +340,7 @@ class Generation(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     title: str = Field(min_length=1, max_length=100)
     description: str = Field(min_length=1, max_length=800)
-    mode: Literal["simulation", "ai"] = "simulation"
+    mode: Literal["simulation", "ai", "template"] = "simulation"
     settings: Settings = Field(default_factory=Settings)
     image: str | None = Field(None, max_length=7100000)
 
@@ -345,6 +377,17 @@ def submit(request, user, key, body, image, retry=None):
                     >= 8
                 ):
                     raise HTTPException(429, "Local AI queue full. Try later.")
+            if body.mode == "template":
+                # Serialize admission, not execution. Reserve nothing on overload.
+                c.execute("select pg_advisory_xact_lock(92195)")
+                if (
+                    value(
+                        c,
+                        "select count(*) from jobs where mode='template' and finished_at is null",
+                    )
+                    >= 20
+                ):
+                    raise HTTPException(429, "Render queue full. Try again later.")
             job = one(
                 c,
                 """insert into jobs(owner,idem,fingerprint,request_id,title,description,mode,settings,image)
@@ -376,8 +419,21 @@ def generate(
     user=authenticated,
 ):
     image = None
-    if body.mode == "ai":
-        if not ai_enabled:
+    if body.mode == "template":
+        fields = ((body.title, 40), (body.description, 120), (body.settings.cta, 28))
+        if body.settings.language != "English" or any(
+            not text
+            or len(text) > maximum
+            or not text.isascii()
+            or not text.isprintable()
+            for text, maximum in fields
+        ):
+            raise HTTPException(
+                422,
+                "Use English text with standard printable characters. Limit title to 40, description to 120 and CTA to 28.",
+            )
+    if body.mode in ("ai", "template"):
+        if body.mode == "ai" and not ai_enabled:
             raise HTTPException(503, "Local AI is disabled.")
         from .ai import normalize_image
 
@@ -389,7 +445,7 @@ def generate(
         except ValueError:
             raise HTTPException(422, "Use a supported product image.") from None
     elif body.image:
-        raise HTTPException(422, "Images require AI mode.")
+        raise HTTPException(422, "Choose a video mode to upload an image.")
     return submit(request, user, idempotency_key, body, image)
 
 
@@ -460,7 +516,13 @@ def history(
 @app.get("/api/jobs/{id}")
 def detail(id: UUID, user=authenticated):
     with pool.connection() as c:
-        job = owned(c, user, id, fields + ",script,(video is not null) has_video")
+        job = owned(
+            c,
+            user,
+            id,
+            fields
+            + ",request_id,script,(video is not null and status='succeeded') has_video",
+        )
         job["events"] = c.execute(
             "select stage,attempt,created_at from events where job_id=%s order by id",
             (id,),
@@ -469,16 +531,68 @@ def detail(id: UUID, user=authenticated):
 
 
 @app.get("/api/jobs/{id}/video")
-def video(id: UUID, user=authenticated):
+def video(id: UUID, request: Request, user=authenticated):
     with pool.connection() as c:
-        data = owned(c, user, id, "video")["video"]
-    if not data:
+        job = owned(c, user, id, "status,video")
+    data = job["video"]
+    if job["status"] != "succeeded" or not data:
         raise HTTPException(404, "Video unavailable.")
-    return Response(
-        data,
-        media_type="video/mp4",
-        headers={"Content-Disposition": 'inline; filename="securegen.mp4"'},
-    )
+    headers = {
+        "Content-Disposition": f'inline; filename="securegen-{id}.mp4"',
+        "Accept-Ranges": "bytes",
+    }
+    # Browsers may issue a single byte range to seek in an authenticated MP4.
+    requested = request.headers.get("range")
+    if requested and not request.headers.get("if-range"):
+        size = len(data)
+        match = re.fullmatch(r"bytes=([0-9]{0,15})-([0-9]{0,15})", requested)
+        if not match or not any(match.groups()):
+            return Response(
+                status_code=416, headers={"Content-Range": f"bytes */{size}"}
+            )
+        left, right = match.groups()
+        start = int(left) if left else max(0, size - int(right))
+        end = min(int(right), size - 1) if left and right else size - 1
+        if start > end:
+            return Response(
+                status_code=416, headers={"Content-Range": f"bytes */{size}"}
+            )
+        headers["Content-Range"] = f"bytes {start}-{end}/{size}"
+        return Response(
+            data[start : end + 1],
+            status_code=206,
+            media_type="video/mp4",
+            headers=headers,
+        )
+    return Response(data, media_type="video/mp4", headers=headers)
+
+
+@app.post("/api/jobs/{id}/cancel")
+def cancel(request: Request, id: UUID, user=authenticated):
+    request.state.job_id = id
+    with pool.connection() as c:
+        # A concurrent settlement wins or loses the same row lock. The trigger
+        # releases the reservation in this transaction, and only on transition.
+        job = one(
+            c,
+            "select status,stage from jobs where id=%s and owner=%s for update",
+            id,
+            user["id"],
+        )
+        if not job:
+            raise OwnershipMiss
+        if job["stage"] != "cancelled":
+            if job["status"] in ("succeeded", "failed"):
+                raise HTTPException(
+                    409, "Job already finished. Refresh to see the result."
+                )
+            c.execute(
+                """update jobs set status='failed',stage='cancelled',lease=null,
+                finished_at=now(),error='Cancelled by you. Credit released.'
+                where id=%s and owner=%s""",
+                (id, user["id"]),
+            )
+    return {"job_id": id, "status": "failed", "stage": "cancelled"}
 
 
 class Approval(BaseModel):
@@ -522,7 +636,7 @@ def retry(
     if job.pop("status") != "failed":
         raise HTTPException(409, "Only failed jobs can be retried.")
     image = job.pop("image")
-    if job["mode"] == "ai" and not image:
+    if job["mode"] != "simulation" and not image:
         raise HTTPException(410, "Upload your image again.")
     return submit(request, user, idempotency_key, Generation(**job), image, id)
 
@@ -548,11 +662,16 @@ def admin(user=authenticated):
             "users": value(c, "select count(*) from users"),
             "jobs": value(c, "select count(*) from jobs"),
             "counts": counts(c),
-            "queue": broker.zcard("queue:simulation") + broker.zcard("queue:ai"),
+            "queue": sum(
+                broker.zcard("queue:" + mode)
+                for mode in ("simulation", "ai", "template")
+            ),
+            **availability(),
+            **media_stats(c),
             "worker_ok": bool(broker.exists("heartbeat:simulation")),
             "mismatches": mismatches(c),
             "failures": c.execute(
-                "select id,error from jobs where status='failed' order by finished_at desc limit 10"
+                "select id,error from jobs where status='failed' and stage<>'cancelled' order by finished_at desc limit 10"
             ).fetchall(),
             "security": c.execute(
                 "select event,created_at from security order by id desc limit 10"

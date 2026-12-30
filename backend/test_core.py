@@ -220,3 +220,30 @@ def test_concurrent_last_credit():
     me = a.get("/api/me").json()
     assert me["reserved"] + me["consumed"] == 10 and me["available"] == 0
     assert a.get("/api/jobs").json()["total"] == 10
+
+
+def test_missing_media_cannot_consume_credit(transaction):
+    c, uid, jid = transaction
+    c.execute("update jobs set mode='template' where id=%s", (jid,))
+    job = claim(c, jid, "template")
+    with (
+        pytest.raises(psycopg.errors.RaiseException, match="Missing video"),
+        c.transaction(),
+    ):
+        settle(c, job, True)
+    check(c, uid, (9, 1, 0))
+    assert settle(c, job) == "retrying"
+    check(c, uid, (9, 1, 0))
+
+
+def test_cancellation_fences_inflight_attempt(transaction):
+    c, uid, jid = transaction
+    job = claim(c, jid, "simulation")
+    c.execute(
+        "update jobs set status='failed',stage='cancelled',finished_at=now() where id=%s",
+        (jid,),
+    )
+    assert settle(c, job, True) is None
+    assert claim(c, jid, "simulation") is None
+    check(c, uid, (10, 0, 0))
+    assert value(c, "select count(*) from ledger where job_id=%s", jid) == 2

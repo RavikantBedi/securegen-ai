@@ -6,7 +6,7 @@ The enhanced workflow results below used the original worker. A subsequent minim
 
 ## Choosing the pipeline
 
-Keep `AI_ENABLED=false` for the assignment simulation. It runs without a model and produces a completion record after a real 30 second worker sleep. It does not create video. Set `AI_ENABLED=true` and start the **ai** Compose profile together for enhanced mode. An AI request never switches to the simulation pipeline. No hosted inference service or remote-worker tunnel is configured.
+With `AI_ENABLED=false`, the default Template video mode renders an MP4 from your own copy without calling a model. Select Queue simulation for the assignment delay and receipt. It runs without a model and produces a completion record after a real 30 second worker sleep. It does not create video. Set `AI_ENABLED=true` and start the **ai** Compose profile together for enhanced mode. An AI request never switches to the simulation pipeline. No hosted inference service or remote-worker tunnel is configured.
 
 Open LM Studio on the Windows host, load `qwen/qwen3-vl-8b` with vision support, and start its authenticated server privately on port 1234. Keep the listener private. Docker Desktop reaches `http://host.docker.internal:1234/v1`. A Windows process uses `http://127.0.0.1:1234/v1`. Use the project's normal local setup first. In PowerShell 7 supply the new token interactively without embedding it in commands.
 

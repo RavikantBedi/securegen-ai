@@ -64,7 +64,7 @@
 <text x="382" y="495" class="h" fill="#163a34" text-anchor="start">Workers</text>
 <text x="382" y="527" class="b" fill="#435e59" text-anchor="start">Simulation sleeps 30 s</text>
 <text x="382" y="552" class="b" fill="#435e59" text-anchor="start">AI waits for draft approval</text>
-<text x="382" y="577" class="b" fill="#435e59" text-anchor="start">FFmpeg renders the MP4</text>
+<text x="382" y="577" class="b" fill="#435e59" text-anchor="start">Template encodes MP4</text>
 </g>
 <g>
 <rect x="52" y="431" width="254" height="169" rx="15" fill="#fae9de" stroke="none" stroke-width="1.5"/>

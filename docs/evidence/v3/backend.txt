@@ -1,0 +1,19 @@
+waiting for server to start.... done
+server started
+Schema v3 ready
+Schema v3 ready
+Schema v3 ready
+Schema v3 ready
+.............                                                            [100%]
+=============================== warnings summary ===============================
+fastapi/testclient.py:1
+  fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+13 passed, 1 warning in 2.33s
+2026-12-30 17:04:15.593402+00:00 {'queued': 11, 'processing': 0, 'retrying': 0, 'failed': 0, 'succeeded': 0, 'review': 0} Redis 11 mismatches 0
+[{'available': 0, 'reserved': 10, 'consumed': 0}, {'available': 9, 'reserved': 1, 'consumed': 0}, {'available': 10, 'reserved': 0, 'consumed': 0}]
+2026-12-30 17:04:46.671679+00:00 {'queued': 0, 'processing': 0, 'retrying': 0, 'failed': 0, 'succeeded': 11, 'review': 0} Redis 0 mismatches 0
+[{'available': 0, 'reserved': 0, 'consumed': 10}, {'available': 9, 'reserved': 0, 'consumed': 1}, {'available': 10, 'reserved': 0, 'consumed': 0}]
+Processing durations in seconds [30.263691, 30.309871, 30.308175, 30.259747, 30.265948, 30.305233, 30.295258, 30.288985, 30.228765, 30.257916, 30.301523]

@@ -117,3 +117,7 @@
 |UX-05|brief|Credit activity|Demonstrate credit activity|frontend/app.js|tests/browser.py|Review browser/journey.json|docs/evidence/browser/journey.json|VERIFIED_LOCAL|Chrome and Chromium only|Local scope|
 |UX-06|brief|Admin|Demonstrate admin|frontend/app.js|tests/browser.py|Review browser/journey.json|docs/evidence/browser/journey.json|VERIFIED_LOCAL|Chrome and Chromium only|Local scope|
 |UX-07|brief|Responsive keyboard navigation|Demonstrate responsive keyboard navigation|frontend/app.js|scripts/history_check.py + tests/browser.py|Review history-check.txt|docs/evidence/history-check.txt|PARTIALLY_COMPLETE|Selected interactions only|Local scope|
+
+## 30 December 2026 update
+
+The table above is the prior Windows assessment. For current v3 results use [browser and operations verification](../docs/evidence/v3/README.md) and [performance](../docs/performance/README.md). Template rendering and cancellation extend A1, A3, B6 and UX. Prior Docker, rollback and model evidence applies to its original build.

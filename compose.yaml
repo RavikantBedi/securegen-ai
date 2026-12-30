@@ -67,11 +67,43 @@ services:
   reconcile:
     <<: *base
     command: python -m backend.reconcile
+  renderer:
+    <<: *base
+    image: securegen-media:${VERSION:-dev}
+    build: {context: ., target: media}
+    environment:
+      <<: *runtime
+      VIPS_CONCURRENCY: "2"
+      XDG_CACHE_HOME: /tmp/cache
+      WORKER_CONCURRENCY: "1"
+      AI_ENABLED: "false"
+    command: python -m backend.renderer
+    stop_grace_period: 150s
+    init: true
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=256m,mode=1777"]
+    mem_limit: 1g
+    cpus: 2.0
+    pids_limit: 128
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import os, redis, shutil, sys;
+          broker = redis.Redis.from_url(os.environ['REDIS_URL'], socket_connect_timeout=2, socket_timeout=2);
+          sys.exit(0 if shutil.which('ffmpeg') and shutil.which('ffprobe') and broker.exists('heartbeat:template') else 1)
+      interval: 10s
+      timeout: 6s
+      retries: 3
+      start_period: 15s
   aiworker:
     <<: *base
     profiles: [ai]
+    # The default renderer builds the shared media image once.
     image: securegen-media:${VERSION:-dev}
-    build: {context: ., target: media}
     networks: [private, inference]
     environment:
       <<: *runtime
@@ -122,6 +154,8 @@ services:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?run setup}
       GF_ANALYTICS_REPORTING_ENABLED: "false"
       GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
     volumes:
       - ./infra/grafana:/etc/grafana/provisioning:ro
       - dashboards:/var/lib/grafana

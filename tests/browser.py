@@ -65,6 +65,7 @@ def main():
         check_credit(10, 0, 0)
         shot("dashboard")
         page.locator('nav a[href="#studio"]').click()
+        page.locator("[name=mode]").select_option("simulation")
         page.locator("[name=title]").fill("Fictional journey bottle")
         page.locator("[name=description]").fill(
             "A fictional green flask for a trail walk."
