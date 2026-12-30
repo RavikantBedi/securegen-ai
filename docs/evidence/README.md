@@ -1,6 +1,10 @@
 # Evidence index
 
-These records come from local Windows Docker Desktop runs on 29 December 2026. Machine-readable logs use UTC. Some browser views show local time. All assessment identities and product examples are fictional. Release evidence covers multiple iterations. The last section distinguishes the current builds.
+**Current verification** · [30 December 2026 · Schema v3, real video, monitoring and access tests](v3/README.md). [Load tests](../performance/README.md).
+
+## Earlier runs
+
+The following records come from local Windows Docker Desktop runs on 29 December 2026. Machine-readable logs use UTC. Some browser views show local time. All assessment identities and product examples are fictional. Release evidence covers multiple iterations. The last section distinguishes the current builds.
 
 ## Browser and accounting · A1, B6, UX
 

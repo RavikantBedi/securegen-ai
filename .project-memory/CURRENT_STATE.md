@@ -1,5 +1,3 @@
-# CURRENT STATE
+# Current state · 30 December 2026
 
-2026-12-29 · main · schema v2 · VERIFIED_LOCAL assessment. Docker project securegen serves http://127.0.0.1:8080. Earlier live media worker retains the operator-configured credential. Rebuilt FFmpeg image and cooldown fix are tested separately. Published services remain BLOCKED_EXTERNAL. See ../submission/README.md and git log -1 for the latest local package.
-
-2026-12-29 · [Security retest](../docs/security/recheck.md) after Actions run 52567410500. Three lock audits, isolated backend, extended browser and three media renders passed locally. The loopback demo remains on the earlier images. Check main Actions for hosted results.
+Schema v3. Template is the studio default. It renders a private MP4 from one product photo, short English copy and a call to action. The independent simulation and optional private LM Studio profiles remain available. Read [the latest record](../docs/evidence/v3/README.md) before using earlier test results. The native Linux exercise was temporary. No running developer laptop, production deployment or current LM Studio credential was inspected.

@@ -2,8 +2,8 @@
 
 ## Five-minute demonstration
 
-1. Register a fictional account. Point out the ten-credit ledger grant. Open Studio, submit a simulation and show the returned ID, queued or processing state and one reserved credit.
-2. Close the tab. Show the [live dashboard](http://127.0.0.1:3000/d/studio/operations) and the worker log for that job. Return after 30 seconds, refresh history and show one consumed credit.
+1. Register a fictional account. Point out the ten-credit ledger grant. Open Studio, choose Use sample, submit a template video and show the returned ID, queued or processing state and one reserved credit.
+2. Close the tab. Show the [live dashboard](http://127.0.0.1:3000/d/studio/operations) and the worker log for that job. After the delay and encode, open History, play and download the MP4 and show one consumed credit. Cancel another order and check the released hold.
 3. Show the [failed-job trace](evidence/trace.jsonl), [released credit](evidence/browser/released.png) and [second-user checks](evidence/browser/journey.json). A retry can repeat computation, but the database permits only one terminal effect.
 4. Show [the real model flow](evidence/ai-playback.png). Allow extra time if generating live. A person reviews the draft. FFmpeg uses the photograph and approved headlines to render a template. The model has no billing or infrastructure authority.
 5. Show the [incorrect-host drill](evidence/drill.json) and [load comparison](evidence/performance.png). Close with one finding and the [before](evidence/privileges-before.txt) and [after](evidence/privileges-after.txt) checks.
@@ -20,4 +20,4 @@
 
 **Why did the alert work?** A working sign-up and API readiness say nothing about the Generate button. A real browser checks 202 and the resulting detail route. A local bad-route drill fired in 40.12 s. Worker heartbeats and a separate publisher heartbeat cover faults after acceptance. Notifications stay on this host.
 
-**What would you change at scale?** First address open scanner findings, TLS, external paging, database roles and tested off-host backups. Split heavy media into private object storage with short owner-authorized downloads. Partition queues by workload, scale from oldest wait and measured resource headroom, and correlate charges to immutable settlement references. Require CI gates and human promotion approval. Public CI and a hosted deployment have not been demonstrated.
+**What would you change at scale?** First address open scanner findings, TLS, external paging, database roles and tested off-host backups. Split heavy media into private object storage with short owner-authorized downloads. Partition queues by workload, scale from oldest wait and measured resource headroom, and correlate charges to immutable settlement references. Require CI gates and human promotion approval. See GitHub Actions for current checks. A hosted deployment has not been demonstrated.
