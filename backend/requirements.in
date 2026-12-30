@@ -2,7 +2,7 @@ fastapi>=0.115
 uvicorn>=0.33
 psycopg[binary,pool]>=3.2
 argon2-cffi>=23
-redis>=5
+redis>=8.2.1
 prometheus-client>=0.21
 email-validator>=2
 httpx
