@@ -61,7 +61,7 @@ def run():
             )
 
         with page.expect_response(BASE + "/api/generate") as submitted:
-            page.locator("#generate button").click()
+            page.locator("#generate button[type=submit]").click()
         assert submitted.value.status == 202
         jid = submitted.value.json()["job_id"]
         emit(job=jid, status=202, browser=browser.version)

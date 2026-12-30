@@ -7,3 +7,5 @@
 5. **Remediate.** Use [compatible rollback](../deployment/README.md) or a reviewed fix. Validate role grants, artifact ownership, idempotency and reconciler activity. An unsettled failure needs one release. A past erroneous debit needs a separate reviewed adjustment with a unique original reference as described in the [fictional case](../incident-response/postmortem.pdf). The demo ledger has no ad hoc refund endpoint.
 6. **Recover.** Confirm the probe and a separate browser journey, one credit settlement, stable queue and alert resolution. Restore traffic in stages. Keep incident evidence access-controlled. If any check fails, maintain containment.
 7. **Communicate.** The incident lead updates operations and support at declaration and every 30 minutes for SEV1. State scope, unknowns, customer action and next update. Notify affected users privately through an approved channel. Obtain authorization before external communication. Review causes, owners and regression evidence within two working days.
+
+For delayed or missing video, use the [renderer checks and recovery procedure](renderer.md).

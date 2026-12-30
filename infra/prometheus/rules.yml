@@ -4,6 +4,10 @@
       "name": "studio",
       "rules": [
         {
+          "record": "studio:failures",
+          "expr": "sg_jobs{status=\"failed\"} - ignoring(status) sg_cancelled"
+        },
+        {
           "alert": "FrontendGenerationBroken",
           "expr": "journey_ok == 0 or up{job=\"probe\"} == 0 or absent(journey_ok) or time() - journey_checked_seconds > 120",
           "for": "10s",
@@ -29,7 +33,9 @@
           "alert": "ReconcilerOffline",
           "expr": "sg_reconciler_up == 0",
           "for": "15s",
-          "annotations": {"summary": "Check publisher, Redis and database. Inspect overdue reservations."}
+          "annotations": {
+            "summary": "Check publisher, Redis and database. Inspect overdue reservations."
+          }
         },
         {
           "alert": "Backlog",
@@ -44,7 +50,7 @@
         },
         {
           "alert": "FailedJobs",
-          "expr": "delta(sg_jobs{status=\"failed\"}[5m]) > 2",
+          "expr": "studio:failures - min_over_time(studio:failures[5m]) >= 3",
           "for": "10s",
           "labels": {
             "severity": "page"
@@ -139,6 +145,39 @@
           },
           "annotations": {
             "summary": "Check encoder logs"
+          }
+        },
+        {
+          "alert": "TemplateRendererOffline",
+          "expr": "sg_worker_up{mode=\"template\"} == 0 or (up{job=\"api\"} == 1 unless on(job,instance) sg_worker_up{mode=\"template\"})",
+          "for": "15s",
+          "labels": {
+            "severity": "page"
+          },
+          "annotations": {
+            "summary": "Check renderer health, Redis and the media image"
+          }
+        },
+        {
+          "alert": "TemplateDeliveryDelayed",
+          "expr": "sg_template_oldest_seconds > 120",
+          "for": "20s",
+          "labels": {
+            "severity": "page"
+          },
+          "annotations": {
+            "summary": "Compare pending jobs with Redis depth and inspect renderer and reconciler logs"
+          }
+        },
+        {
+          "alert": "TemplateDeliveryFailed",
+          "expr": "sg_template_failed - min_over_time(sg_template_failed[5m]) >= 1",
+          "for": "10s",
+          "labels": {
+            "severity": "page"
+          },
+          "annotations": {
+            "summary": "Check encoder errors and verify the failed job released its credit"
           }
         }
       ]

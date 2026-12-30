@@ -57,7 +57,16 @@ def settle(c, job, success=False, expired=False, video=None):
         """update jobs set status=%s,stage=%s,error=%s,result=%s,video=%s,
  lease=case when %s then null else now()+interval '5 seconds' end,published_at=null,
  finished_at=case when %s then now() end where id=%s""",
-        (status, status, error, result, video, terminal, terminal, job["id"]),
+        (
+            status,
+            status,
+            error,
+            result,
+            video if success else None,
+            terminal,
+            terminal,
+            job["id"],
+        ),
     )
     return status
 
@@ -120,13 +129,31 @@ def process(jid, mode):
                 log("worker", "review", **context)
                 return
         stage("simulating_generation")
-        time.sleep(30)
+        # Interrupt the delay when the owner cancels or the lease is reclaimed.
+        for _ in range(10):
+            time.sleep(3)
+            with pool.connection() as c:
+                if not one(
+                    c,
+                    "select 1 from jobs where id=%s and status='processing' and attempts=%s",
+                    jid,
+                    job["attempts"],
+                ):
+                    log("worker", "superseded", **context)
+                    return
         video = None
-        if mode == "ai":
+        if mode == "template":
+            from .template import render
+
+            stage("rendering_video")
+            video = render(
+                job["title"], job["description"], job["settings"], job["image"]
+            )
+        elif mode == "ai":
             stage("rendering_video")
             video = ai.render(job["script"], job["image"], job["settings"]["aspect"])
-            if not video:
-                raise ValueError("empty video")
+        if mode != "simulation" and not video:
+            raise ValueError("empty video")
         with pool.connection() as c:
             status = settle(c, job, True, video=video)
     except Exception as e:  # noqa: BLE001 - isolate task failures and redact driver errors
